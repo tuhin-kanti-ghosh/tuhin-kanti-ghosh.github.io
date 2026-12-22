@@ -1,0 +1,192 @@
+{
+  "generatedAt": "2026-12-22T19:45:20Z",
+  "username": "tuhin-kanti-ghosh",
+  "repos": [
+    {
+      "name": "tuhin-kanti-ghosh.github.io",
+      "url": "https://github.com/tuhin-kanti-ghosh/tuhin-kanti-ghosh.github.io",
+      "description": "Personal portfolio — live GitHub stats, skills, projects",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T19:44:26Z",
+      "updatedAt": "2026-12-22T19:44:29Z"
+    },
+    {
+      "name": "cluster-observer",
+      "url": "https://github.com/tuhin-kanti-ghosh/cluster-observer",
+      "description": null,
+      "language": "Go",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T19:27:51Z",
+      "updatedAt": "2026-12-22T00:04:42Z"
+    },
+    {
+      "name": "pdfsteg",
+      "url": "https://github.com/tuhin-kanti-ghosh/pdfsteg",
+      "description": null,
+      "language": "Go",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T19:11:52Z",
+      "updatedAt": "2026-12-22T00:06:21Z"
+    },
+    {
+      "name": "ftp-search-engine",
+      "url": "https://github.com/tuhin-kanti-ghosh/ftp-search-engine",
+      "description": null,
+      "language": "Go",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T19:11:16Z",
+      "updatedAt": "2026-12-22T00:02:58Z"
+    },
+    {
+      "name": "argus",
+      "url": "https://github.com/tuhin-kanti-ghosh/argus",
+      "description": "Open-source reconnaissance tool for discovering and fingerprinting exposed AI/ML infrastructure: inference servers, vector databases, agent runtimes, orchestrators, notebook servers, and model registries.",
+      "language": "Go",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T19:06:41Z",
+      "updatedAt": "2026-12-22T19:06:45Z"
+    },
+    {
+      "name": "grc-study-module",
+      "url": "https://github.com/tuhin-kanti-ghosh/grc-study-module",
+      "description": "Complete GRC Curriculum - 44 modules covering Governance, Risk, Compliance, Cloud Security, and AI Governance",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T19:01:23Z",
+      "updatedAt": "2026-12-22T19:00:57Z"
+    },
+    {
+      "name": "useful-shell-scripts",
+      "url": "https://github.com/tuhin-kanti-ghosh/useful-shell-scripts",
+      "description": null,
+      "language": "Shell",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T18:58:54Z",
+      "updatedAt": "2026-12-22T18:42:43Z"
+    },
+    {
+      "name": "naadmandir",
+      "url": "https://github.com/tuhin-kanti-ghosh/naadmandir",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T00:13:23Z",
+      "updatedAt": "2026-12-22T00:13:27Z"
+    },
+    {
+      "name": "pixelfeed",
+      "url": "https://github.com/tuhin-kanti-ghosh/pixelfeed",
+      "description": null,
+      "language": "Go",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T00:12:36Z",
+      "updatedAt": "2026-12-22T00:12:38Z"
+    },
+    {
+      "name": "f-pdf",
+      "url": "https://github.com/tuhin-kanti-ghosh/f-pdf",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T00:09:34Z",
+      "updatedAt": "2026-12-22T00:09:38Z"
+    },
+    {
+      "name": "devops-cron-automation",
+      "url": "https://github.com/tuhin-kanti-ghosh/devops-cron-automation",
+      "description": null,
+      "language": "Shell",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T00:07:57Z",
+      "updatedAt": "2026-12-22T00:08:01Z"
+    },
+    {
+      "name": "wipemeta",
+      "url": "https://github.com/tuhin-kanti-ghosh/wipemeta",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-22T00:00:22Z",
+      "updatedAt": "2026-12-22T00:00:22Z"
+    },
+    {
+      "name": "run-Uncensored-llm-on-kaggle",
+      "url": "https://github.com/tuhin-kanti-ghosh/run-Uncensored-llm-on-kaggle",
+      "description": "A simple import file for set-up kaggle with ollma and all-uncesored-models",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-19T07:53:03Z",
+      "updatedAt": "2026-12-19T07:52:47Z"
+    },
+    {
+      "name": "rustsec-suite",
+      "url": "https://github.com/tuhin-kanti-ghosh/rustsec-suite",
+      "description": "Local, offline-first web application security testing suite in Rust: HTTP/1.1 proxy, TLS interception, Repeater, Intruder, scanner, HTML reports, WebSocket capture, WASM plugins.",
+      "language": "Rust",
+      "topics": [
+        "egui",
+        "pentest",
+        "proxy",
+        "rust",
+        "security",
+        "sqlite",
+        "tls",
+        "wasm",
+        "web-security"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-19T01:32:14Z",
+      "updatedAt": "2026-12-22T04:30:06Z"
+    },
+    {
+      "name": "linux-sys-check",
+      "url": "https://github.com/tuhin-kanti-ghosh/linux-sys-check",
+      "description": null,
+      "language": "Shell",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-26T14:28:10Z",
+      "updatedAt": "2026-09-26T14:28:13Z"
+    },
+    {
+      "name": "packettracer-arch-linux",
+      "url": "https://github.com/tuhin-kanti-ghosh/packettracer-arch-linux",
+      "description": null,
+      "language": "Shell",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-23T23:59:33Z",
+      "updatedAt": "2026-09-24T00:04:02Z"
+    }
+  ]
+}
