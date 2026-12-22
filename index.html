@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuhin Kanti Ghosh — Cloud Security &amp; Gen AI Security</title>
+<meta name="description" content="Portfolio of Tuhin Kanti Ghosh — BSc Advanced Networking and Cyber Security student focused on cloud security, Gen AI security and DevSecOps. Live GitHub stats, projects, skills and contact links.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Tuhin Kanti Ghosh — Cloud Security &amp; Gen AI Security">
+<meta property="og:description" content="Cloud security, Gen AI security and DevSecOps — projects, skills and open source by Tuhin Kanti Ghosh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tuhin-kanti-ghosh.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%2322e3ff' stroke-width='3'/%3E%3Cpath d='M18 21l11 11-11 11' fill='none' stroke='%234dffa6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 43h13' stroke='%23a78bfa' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.simpleicons.org">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script>
+/* ============================================================
+   SKILLS — edit this array to change the skills section.
+   group: cloud | k8s | genai | devsecops | langs | netlinux
+   icon:  official SVG URL, OR omit icon and set badge:"XX"
+   ============================================================ */
+const SKILLS = [
+  // Cloud Security
+  { name: 'AWS', group: 'cloud', color: '#FF9900', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/amazonwebservices/amazonwebservices-plain.svg', desc: 'IAM, GuardDuty, Security Hub, CloudTrail, KMS and VPC design for least-privilege AWS accounts.' },
+  { name: 'Azure', group: 'cloud', color: '#38BDF8', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/azure/azure-original.svg', desc: 'Microsoft Entra ID, Defender for Cloud, Key Vault and Azure Policy for secure landing zones.' },
+  { name: 'GCP', group: 'cloud', color: '#8AB4F8', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/googlecloud/googlecloud-original.svg', desc: 'Cloud IAM, Security Command Center, Cloud KMS and VPC firewall rules on Google Cloud.' },
+  { name: 'Terraform', group: 'cloud', color: '#9B6DFF', icon: 'https://cdn.simpleicons.org/terraform/9B6DFF', desc: 'Infrastructure as code for repeatable, reviewable cloud environments.' },
+  { name: 'Checkov', group: 'cloud', color: '#FF7AB6', badge: 'CK', desc: 'Policy-as-code scanning of Terraform, Kubernetes and container configs before merge.' },
+  { name: 'Prowler', group: 'cloud', color: '#FFB454', badge: 'PR', desc: 'Open-source cloud security assessments and hardening checks across AWS, Azure and GCP.' },
+
+  // Kubernetes and Containers
+  { name: 'Docker', group: 'k8s', color: '#2496ED', icon: 'https://cdn.simpleicons.org/docker/2496ED', desc: 'Container builds, image hygiene and slim multi-stage Dockerfiles.' },
+  { name: 'Kubernetes', group: 'k8s', color: '#5B93FF', icon: 'https://cdn.simpleicons.org/kubernetes/5B93FF', desc: 'Workloads, RBAC, network policies and cluster hardening.' },
+  { name: 'Helm', group: 'k8s', color: '#7DA2FF', icon: 'https://cdn.simpleicons.org/helm/7DA2FF', desc: 'Packaging and templating Kubernetes applications for repeatable deployments.' },
+  { name: 'Falco', group: 'k8s', color: '#22C7E0', icon: 'https://cdn.simpleicons.org/falco/22C7E0', desc: 'Runtime threat detection with eBPF rules for containers and hosts.' },
+  { name: 'Trivy', group: 'k8s', color: '#8B9CFF', icon: 'https://cdn.simpleicons.org/trivy/8B9CFF', desc: 'Image, filesystem, IaC and SBOM vulnerability scanning in CI pipelines.' },
+  { name: 'Kyverno', group: 'k8s', color: '#4FC3F7', badge: 'KY', desc: 'Kubernetes-native policy engine for admission control and supply-chain rules.' },
+  { name: 'OPA Gatekeeper', group: 'k8s', color: '#7DD3FC', badge: 'OPA', desc: 'Rego policies that enforce guardrails on Kubernetes clusters.' },
+  { name: 'Cilium', group: 'k8s', color: '#F8C517', icon: 'https://cdn.simpleicons.org/cilium/F8C517', desc: 'eBPF-based networking, observability and network policy for Kubernetes.' },
+
+  // DevSecOps
+  { name: 'GitHub Actions', group: 'devsecops', color: '#4FA8FF', icon: 'https://cdn.simpleicons.org/githubactions/4FA8FF', desc: 'CI/CD workflows with least-privilege tokens, OIDC and automated security gates.' },
+  { name: 'Jenkins', group: 'devsecops', color: '#F2705B', icon: 'https://cdn.simpleicons.org/jenkins/F2705B', desc: 'Pipeline as code with declarative Jenkinsfiles and shared libraries.' },
+  { name: 'Syft/Grype (SBOM)', short: 'Syft / Grype', group: 'devsecops', color: '#C084FC', badge: 'SG', desc: 'Syft generates software bills of materials and Grype scans them for known vulnerabilities.' },
+  { name: 'Cosign/Sigstore', short: 'Cosign / Sigstore', group: 'devsecops', color: '#5EEAD4', badge: 'CS', desc: 'Keyless image signing and verification for software supply-chain integrity.' },
+  { name: 'SonarQube', group: 'devsecops', color: '#4E9BCD', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/sonarqube/sonarqube-original.svg', desc: 'Static analysis and quality gates for bugs, code smells and vulnerabilities.' },
+  { name: 'Ansible', group: 'devsecops', color: '#FF5252', icon: 'https://cdn.simpleicons.org/ansible/FF5252', desc: 'Agentless configuration management and repeatable server hardening.' },
+
+  // Gen AI Security
+  { name: 'Prompt injection & jailbreak testing', short: 'Prompt injection', group: 'genai', color: '#FF6B9D', badge: 'PI', desc: 'Adversarial prompt testing to probe instruction boundaries and jailbreak resistance in LLM apps.' },
+  { name: 'OWASP Top 10 for LLM Applications', short: 'OWASP LLM Top 10', group: 'genai', color: '#A3E635', icon: 'https://cdn.simpleicons.org/owasp/A3E635', desc: 'Threat model and testing checklist for the top risks in LLM applications.' },
+  { name: 'MITRE ATLAS', group: 'genai', color: '#F97316', badge: 'AT', desc: 'Adversarial tactics and techniques mapped to AI systems, used to plan defenses.' },
+  { name: 'Garak', group: 'genai', color: '#FB7185', badge: 'GA', desc: 'LLM vulnerability scanner for running probes and generating red-team reports.' },
+  { name: 'PyRIT', group: 'genai', color: '#C084FC', badge: 'PY', desc: 'Automated risk identification toolkit for red-teaming generative AI systems.' },
+  { name: 'LLM Guard', group: 'genai', color: '#34D399', badge: 'LG', desc: 'Input and output scanners that block prompt injection, toxicity and data leaks.' },
+  { name: 'RAG security', group: 'genai', color: '#2DD4BF', badge: 'RAG', desc: 'Securing retrieval pipelines: access control, poisoned data and context leakage.' },
+  { name: 'Ollama', group: 'genai', color: '#F3F6F9', icon: 'https://cdn.simpleicons.org/ollama/F3F6F9', desc: 'Running open LLMs locally for security experiments and private AI tooling.' },
+  { name: 'LangChain', group: 'genai', color: '#4DE0B8', icon: 'https://cdn.simpleicons.org/langchain/4DE0B8', desc: 'Building and hardening LLM chains, tools and retrieval workflows.' },
+
+  // Languages
+  { name: 'Python', group: 'langs', color: '#5B9BD5', icon: 'https://cdn.simpleicons.org/python/5B9BD5', desc: 'Daily language for automation, security tooling and machine learning pipelines.' },
+  { name: 'Go', group: 'langs', color: '#00ADD8', icon: 'https://cdn.simpleicons.org/go/00ADD8', desc: 'Fast, single-binary CLIs and network security tooling.' },
+  { name: 'Rust', group: 'langs', color: '#F3F6F9', icon: 'https://cdn.simpleicons.org/rust/F3F6F9', desc: 'Memory-safe systems programming and fast terminal utilities.' },
+  { name: 'TypeScript', group: 'langs', color: '#4A9EFF', icon: 'https://cdn.simpleicons.org/typescript/4A9EFF', desc: 'Typed web applications and interactive interfaces.' },
+  { name: 'Bash', group: 'langs', color: '#57D163', icon: 'https://cdn.simpleicons.org/gnubash/57D163', desc: 'Shell scripting for Linux automation and quick incident checks.' },
+
+  // Networking and Linux
+  { name: 'Linux', group: 'netlinux', color: '#FCC624', icon: 'https://cdn.simpleicons.org/linux/FCC624', desc: 'Daily driver, system hardening, networking and troubleshooting.' },
+  { name: 'Nmap', group: 'netlinux', color: '#38BDF8', badge: 'NM', desc: 'Host discovery, service and version detection, and NSE scripting.' },
+  { name: 'Wireshark', group: 'netlinux', color: '#3BA7E0', icon: 'https://cdn.simpleicons.org/wireshark/3BA7E0', desc: 'Packet capture and protocol analysis for network investigations.' },
+  { name: 'Suricata', group: 'netlinux', color: '#FF7A59', badge: 'SU', desc: 'IDS/IPS rule tuning and alert triage for network traffic.' },
+  { name: 'Nginx', group: 'netlinux', color: '#2BC46B', icon: 'https://cdn.simpleicons.org/nginx/2BC46B', desc: 'Reverse proxy, TLS termination and static site serving.' }
+];
+</script>
+<style>
+:root{
+  --bg:#000; --elev:#070b10;
+  --ink:#f3f6f9; --muted:#9aa7b8; --dim:#7d8999;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --cyan:#22e3ff; --violet:#a78bfa; --green:#4dffa6; --amber:#ffd166;
+  --grad:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--green));
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --maxw:1160px; --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+html.modal-open,html.modal-open body{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,dl,dd,dt,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none !important}
+::selection{background:rgba(34,227,255,.28);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:300;background:var(--cyan);color:#001018;font:600 13px var(--mono);padding:9px 14px;border-radius:8px;transition:top .18s var(--ease)}
+.skip-link:focus{top:12px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#page{position:relative;z-index:1}
+#page[inert]{pointer-events:none;user-select:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:rgba(0,0,0,.66);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav__inner{max-width:var(--maxw);margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:18px}
+.brand{font:600 13.5px var(--mono);letter-spacing:-.01em;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:1px}
+.brand .u{color:var(--cyan)} .brand .h{color:var(--violet)} .brand .c{color:var(--green)} .brand .m{color:var(--dim)}
+.nav__links{display:flex;align-items:center;gap:2px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav__links::-webkit-scrollbar{display:none}
+.nav__link{font:500 12.5px var(--mono);color:var(--muted);padding:8px 10px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
+.nav__link:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav__link--ext{color:var(--green);display:inline-flex;align-items:center;gap:6px}
+.nav__link--ext:hover{color:#8bffc8}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow-x:clip;max-width:var(--maxw);margin:0 auto;padding:88px 28px 76px;min-height:calc(100svh - 57px);display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);align-items:center;gap:56px}
+.hero::before{content:'';position:absolute;left:-10%;top:-6%;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(34,227,255,.11),rgba(167,139,250,.05) 45%,transparent 70%);filter:blur(12px);pointer-events:none;z-index:-1}
+.hero::after{content:'';position:absolute;right:-8%;bottom:-12%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(77,255,166,.07),transparent 68%);pointer-events:none;z-index:-1}
+.prompt{font:500 13px/1.4 var(--mono);color:var(--muted);display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+.prompt::before{content:'$';color:var(--green);font-weight:600}
+.hero .prompt{margin-bottom:22px}
+.hero h1{font-size:clamp(2.7rem,6.6vw,5rem);line-height:1.01;letter-spacing:-.038em;font-weight:800;text-wrap:balance}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__focus{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;min-height:2.1em}
+.hero__focus-label{font:500 clamp(1rem,1.6vw,1.2rem)/1.3 var(--mono);color:var(--dim)}
+.typed{font:600 clamp(1.1rem,2.1vw,1.5rem)/1.3 var(--mono);letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.caret{display:inline-block;width:.55ch;height:1.15em;align-self:center;background:var(--cyan);box-shadow:0 0 12px rgba(34,227,255,.7);animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero__lede{margin-top:20px;max-width:54ch;color:var(--muted);font-size:clamp(1rem,1.15vw,1.075rem);line-height:1.72}
+.hero__lede strong{color:var(--ink);font-weight:600}
+.hero__cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font:600 13.5px/1 var(--mono);letter-spacing:.01em;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s,color .25s;white-space:nowrap}
+.btn--primary{background:linear-gradient(100deg,var(--cyan),#6ff0ff 55%,var(--green));color:#00141a;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 12px 34px -12px rgba(34,227,255,.65)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 18px 42px -12px rgba(34,227,255,.85)}
+.btn--ghost{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.025)}
+.btn--ghost:hover{border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.08);transform:translateY(-2px)}
+.hero__avail{margin-top:26px;display:flex;align-items:center;gap:10px;font:500 12.5px var(--mono);color:var(--muted)}
+.dot-live{position:relative;width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 10px rgba(77,255,166,.9)}
+.dot-live::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(77,255,166,.55);animation:pulse 2.2s var(--ease-out) infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.1);opacity:0}}
+
+/* terminal card */
+.terminal{position:relative;border-radius:16px;padding:1px;background:linear-gradient(140deg,rgba(34,227,255,.55),rgba(167,139,250,.28) 42%,rgba(255,255,255,.06) 70%,rgba(77,255,166,.4));box-shadow:0 30px 70px -34px rgba(34,227,255,.42),0 18px 50px -30px rgba(167,139,250,.35)}
+.terminal__inner{background:linear-gradient(180deg,rgba(9,14,21,.96),rgba(4,7,11,.97));border-radius:15px;overflow:hidden}
+.terminal__bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.terminal__bar i{width:9px;height:9px;border-radius:50%;display:block}
+.terminal__bar i:nth-child(1){background:#ff5f7a;opacity:.85}
+.terminal__bar i:nth-child(2){background:var(--amber);opacity:.85}
+.terminal__bar i:nth-child(3){background:var(--green);opacity:.85}
+.terminal__title{margin-left:8px;font:500 12px var(--mono);color:var(--dim)}
+.terminal__body{padding:18px 20px 20px;display:grid;gap:2px}
+.tline{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.06);font:500 12.5px/1.55 var(--mono)}
+.tline:last-of-type{border-bottom:0}
+.tline dt{color:var(--cyan)}
+.tline:nth-child(2) dt{color:var(--violet)} .tline:nth-child(3) dt{color:var(--green)} .tline:nth-child(4) dt{color:var(--cyan)} .tline:nth-child(5) dt{color:var(--violet)}
+.tline dd{color:var(--ink);opacity:.9}
+.tline dd em{font-style:normal;color:var(--muted)}
+.terminal__foot{margin-top:6px;padding:14px 20px 16px;border-top:1px solid var(--line);font:500 12px var(--mono);color:var(--dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.terminal__foot b{color:var(--green);font-weight:500}
+
+/* ---------- sections ---------- */
+.section{max-width:var(--maxw);margin:0 auto;padding:92px 28px;scroll-margin-top:60px}
+.section + .section{border-top:1px solid rgba(255,255,255,.055)}
+.section__head{max-width:680px;margin-bottom:38px}
+.section__head h2{margin-top:14px;font-size:clamp(1.85rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.section__head .lede{margin-top:14px;color:var(--muted);line-height:1.72;max-width:60ch}
+[id]{scroll-margin-top:84px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:start}
+.about__copy p{color:var(--muted);line-height:1.8;font-size:1.02rem}
+.about__copy p + p{margin-top:18px}
+.about__copy strong{color:var(--ink);font-weight:600}
+.about__copy .hl{color:var(--cyan)}
+.about__copy .hl2{color:var(--violet)}
+.about__copy .hl3{color:var(--green)}
+.facts{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));padding:8px 22px;box-shadow:0 24px 60px -40px rgba(34,227,255,.35)}
+.fact{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.925rem}
+.fact:last-child{border-bottom:0}
+.fact dt{font:500 12px/1.7 var(--mono);color:var(--dim)}
+.fact dd{color:var(--ink);opacity:.92;line-height:1.6}
+
+/* stats */
+.stats-panel{position:relative;border:1px solid var(--line);border-radius:20px;padding:1px;background:linear-gradient(150deg,rgba(34,227,255,.35),rgba(255,255,255,.04) 35%,rgba(167,139,250,.28) 72%,rgba(77,255,166,.3));box-shadow:0 40px 90px -60px rgba(34,227,255,.4)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border-radius:19px;overflow:hidden;background:rgba(255,255,255,.07)}
+.stat{position:relative;background:radial-gradient(120% 130% at 50% 0%,rgba(255,255,255,.045),rgba(4,7,11,.98) 60%);padding:30px 26px 26px;display:flex;flex-direction:column;gap:6px;min-height:142px;justify-content:flex-end}
+.stat::before{content:'';position:absolute;left:26px;top:24px;width:22px;height:2px;border-radius:2px;background:var(--c,var(--cyan));box-shadow:0 0 14px var(--c,var(--cyan));opacity:.85}
+.stat:nth-child(2){--c:var(--violet)} .stat:nth-child(3){--c:var(--green)} .stat:nth-child(4){--c:var(--green)} .stat:nth-child(5){--c:var(--amber)} .stat:nth-child(6){--c:var(--violet)}
+.stat__value{font:700 clamp(2rem,4.2vw,2.9rem)/1 var(--mono);letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(34,227,255,.18)}
+.stat__label{font:500 12.5px var(--mono);color:var(--muted);letter-spacing:.01em}
+.stats-meta{margin-top:16px;display:flex;align-items:center;gap:9px;font:500 12px/1.6 var(--mono);color:var(--dim)}
+.stats-meta::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none}
+.stats-meta.is-warn::before{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+
+/* ---------- skills: filter + marquee ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 4px}
+.filter{font:500 13px var(--mono);color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--line);padding:9px 15px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s,border-color .2s,box-shadow .2s}
+.filter:hover{color:var(--ink);border-color:var(--line-2);background:rgba(255,255,255,.06)}
+.filter[aria-pressed="true"]{color:#00141a;background:linear-gradient(100deg,var(--cyan),var(--green));border-color:transparent;font-weight:600;box-shadow:0 0 26px -8px rgba(34,227,255,.65)}
+#marquee{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.marquee{overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee__track{display:flex;width:max-content;animation:marquee-ltr var(--dur,48s) linear infinite;will-change:transform}
+.marquee[data-dir="rtl"] .marquee__track{animation-name:marquee-rtl}
+.marquee:hover .marquee__track,.marquee:focus-within .marquee__track,#marquee.is-locked .marquee__track{animation-play-state:paused}
+.marquee.is-paused-start .marquee__track{animation:none !important}
+.marquee.is-paused-start[data-dir="ltr"] .marquee__track{transform:translate3d(-50%,0,0)}
+.marquee.is-paused-start[data-dir="rtl"] .marquee__track{transform:translate3d(0,0,0)}
+@keyframes marquee-ltr{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes marquee-rtl{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.marquee__group{display:flex;align-items:flex-start;gap:14px;padding-right:14px;flex:0 0 auto}
+.skill{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;min-width:104px;flex:0 0 auto;color:var(--muted);font:500 13px/1.2 var(--sans);letter-spacing:.01em;transition:opacity .22s var(--ease),transform .22s var(--ease),color .2s}
+.skill:hover,.skill:focus-visible{color:var(--ink)}
+.skill:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:10px}
+.skill__tile{position:relative;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 0%,rgba(var(--c-rgb),.20),rgba(255,255,255,.02) 58%,rgba(255,255,255,0) 85%),#070b10;border:1px solid rgba(var(--c-rgb),.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px -16px rgba(var(--c-rgb),.55);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.skill__tile img{width:36px;height:36px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 10px rgba(var(--c-rgb),.28))}
+.skill:hover .skill__tile,.skill:focus-visible .skill__tile{transform:translateY(-4px) scale(1.05);border-color:rgba(var(--c-rgb),.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(var(--c-rgb),.2),0 16px 32px -14px rgba(var(--c-rgb),.7)}
+.skill__name{white-space:nowrap}
+.skill.is-leaving{opacity:0;transform:scale(.62) translateY(8px);pointer-events:none}
+.skill.is-entering{opacity:0;transform:scale(.62) translateY(8px)}
+.skill.is-source{opacity:0;transition:none}
+.badge-svg{width:44px;height:44px;display:block;filter:drop-shadow(0 0 8px rgba(var(--c-rgb),.35))}
+.skills-hint{margin-top:22px;font:500 12px/1.6 var(--mono);color:var(--dim)}
+
+/* ---------- skill modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);opacity:0;transition:opacity .2s ease}
+.modal.is-open .modal__backdrop{opacity:1}
+.modal__card{position:relative;width:min(560px,100%);max-height:calc(100svh - 40px);overflow:auto;border-radius:22px;padding:30px 30px 26px;background:linear-gradient(180deg,rgba(12,18,27,.985),rgba(5,8,12,.995));border:1px solid rgba(var(--c-rgb,34,227,255),.30);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 90px -30px rgba(var(--c-rgb,34,227,255),.5),0 40px 90px -30px rgba(0,0,0,.92);outline:none}
+.modal__close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.modal__close:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.32);transform:rotate(90deg)}
+.modal__head{display:flex;align-items:center;gap:20px;padding-right:44px}
+.modal__icon{width:88px;height:88px;flex:none;border-radius:22px;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 0%,rgba(var(--c-rgb),.24),rgba(255,255,255,.02) 58%,transparent 85%),#070b10;border:1px solid rgba(var(--c-rgb),.45);box-shadow:0 0 44px -12px rgba(var(--c-rgb),.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.modal__icon img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(var(--c-rgb),.35))}
+.modal__icon .badge-svg{width:60px;height:60px}
+.modal__icon.is-waiting{opacity:0}
+.modal__cat{font:500 12px var(--mono);color:var(--c,var(--cyan));letter-spacing:.01em}
+.modal__title{margin-top:6px;font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.18;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.modal__divider{height:1px;margin:24px 0 18px;background:linear-gradient(90deg,rgba(var(--c-rgb,34,227,255),.55),transparent)}
+.modal__desc{color:var(--muted);font-size:1.02rem;line-height:1.7}
+.modal__hint{margin-top:22px;display:flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--dim)}
+.modal__hint kbd{font:600 11px var(--mono);color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:3px 7px}
+.fly-icon{position:fixed;z-index:130;pointer-events:none;will-change:transform}
+.fly-icon .skill__tile{width:100%;height:100%;transform:none;box-shadow:0 0 0 1px rgba(var(--c-rgb),.2),0 0 30px -6px rgba(var(--c-rgb),.65);border-color:rgba(var(--c-rgb),.8)}
+
+/* ---------- projects (auto from repos.json) ---------- */
+.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.project{min-width:0}
+.project__card{position:relative;height:100%;display:flex;flex-direction:column;gap:14px;padding:24px 24px 20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out,border-color .3s,box-shadow .3s;box-shadow:0 20px 50px -34px rgba(0,0,0,.9);will-change:transform;overflow:hidden}
+.project__card:hover,.project__card:focus-within{border-color:rgba(34,227,255,.4);box-shadow:0 0 0 1px rgba(34,227,255,.12),0 24px 60px -30px rgba(34,227,255,.4)}
+.project__glow{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(480px circle at var(--mx,50%) var(--my,0%),rgba(34,227,255,.16),rgba(167,139,250,.08) 35%,transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.project__card:hover .project__glow,.project__card:focus-within .project__glow{opacity:1}
+.project__card > :not(.project__glow){position:relative;z-index:1}
+.project__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.project__path{font:500 11.5px var(--mono);color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project__pin{font:600 10.5px var(--mono);color:#00141a;background:linear-gradient(100deg,var(--cyan),var(--green));padding:4px 9px;border-radius:999px;white-space:nowrap;flex:none}
+.project__title{font-size:1.32rem;line-height:1.25;letter-spacing:-.02em;font-weight:700;overflow-wrap:anywhere}
+.project__title a{transition:color .2s}
+.project__title a:hover{color:var(--cyan)}
+.project__desc{color:var(--muted);line-height:1.68;font-size:.95rem;flex-grow:1;overflow-wrap:anywhere}
+.project__nodesc{color:var(--dim);font-style:italic}
+.project__topics{display:flex;flex-wrap:wrap;gap:7px}
+.topic{font:500 11.5px var(--mono);color:var(--violet);background:rgba(167,139,250,.09);border:1px solid rgba(167,139,250,.22);padding:4px 9px;border-radius:999px}
+.project__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font:500 12px var(--mono);color:var(--muted)}
+.meta-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lang-dot{width:9px;height:9px;border-radius:50%;background:var(--lc,#8b949e);box-shadow:0 0 10px var(--lc,#8b949e);flex:none;opacity:.95}
+.project__foot{display:flex;align-items:center;gap:8px;margin-top:2px}
+.repo-link{display:inline-flex;align-items:center;gap:7px;font:600 12.5px var(--mono);color:var(--cyan);transition:color .2s,gap .2s}
+.repo-link:hover{color:var(--green);gap:10px}
+.repo-link svg{flex:none}
+.projects-more{display:flex;justify-content:center;margin-top:34px}
+
+/* ---------- empty states ---------- */
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px 26px;border:1px dashed rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.018);color:var(--muted);font-size:.95rem;line-height:1.65}
+.empty strong{color:var(--ink);font-weight:600;font-size:1rem}
+.empty em{font-style:normal;color:var(--ink)}
+.empty code{font:500 .85em var(--mono);color:var(--cyan);background:rgba(34,227,255,.08);border:1px solid rgba(34,227,255,.2);padding:2px 6px;border-radius:6px}
+.empty code + code{margin-left:2px}
+.empty--center{align-items:center;text-align:center}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact-card{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));transition:transform .3s var(--ease),border-color .3s,box-shadow .3s,background .3s}
+.contact-card:hover,.contact-card:focus-visible{transform:translateY(-3px);border-color:rgba(var(--c-rgb),.45);box-shadow:0 22px 50px -30px rgba(var(--c-rgb),.55);background:linear-gradient(180deg,rgba(var(--c-rgb),.06),rgba(255,255,255,.012))}
+.contact-card__icon{width:48px;height:48px;flex:none;border-radius:13px;display:grid;place-items:center;font:700 15px/1 var(--mono);color:var(--ink);background:linear-gradient(145deg,rgba(var(--c-rgb),.3),rgba(var(--c-rgb),.06));border:1px solid rgba(var(--c-rgb),.45);box-shadow:inset 0 0 18px rgba(var(--c-rgb),.14),0 0 24px -12px rgba(var(--c-rgb),.7);text-shadow:0 0 14px rgba(var(--c-rgb),.6)}
+.contact-card__body{min-width:0;flex:1}
+.contact-card__label{display:block;font:500 12px var(--mono);color:var(--dim)}
+.contact-card__value{display:block;margin-top:2px;font-weight:600;font-size:.97rem;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.contact-card__arrow{color:var(--dim);flex:none;transition:transform .25s var(--ease),color .25s}
+.contact-card:hover .contact-card__arrow{transform:translate(2px,-2px);color:rgb(var(--c-rgb))}
+
+/* ---------- footer + reveal ---------- */
+.footer{margin-top:20px;border-top:1px solid var(--line)}
+.footer__inner{max-width:var(--maxw);margin:0 auto;padding:26px 28px 34px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;font:500 12px var(--mono);color:var(--dim)}
+.footer a{color:var(--muted);transition:color .2s}
+.footer a:hover{color:var(--cyan)}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:44px;min-height:0;padding-top:64px;padding-bottom:64px}
+  .terminal{max-width:580px}
+  .about{grid-template-columns:1fr;gap:28px}
+  .facts{max-width:640px}
+}
+@media (max-width:760px){
+  .wrap,.nav__inner,.hero,.section{padding-left:20px;padding-right:20px}
+  .section{padding-top:72px;padding-bottom:72px}
+  .section__head{margin-bottom:30px}
+  .nav__inner{gap:10px;padding-top:10px;padding-bottom:10px}
+  .brand{font-size:12px}
+  /* Links scroll sideways on phones; fade the trailing edge so the cut-off reads as "more". */
+  .nav__links{padding-right:24px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+  .nav__link{padding:8px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:26px 20px 20px;min-height:126px}
+  .stat::before{left:20px;top:20px}
+  .projects-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .modal{padding:14px}
+  .modal__card{padding:26px 22px 22px}
+  .modal__icon{width:76px;height:76px;border-radius:18px}
+  .modal__icon img{width:46px;height:46px}
+  .modal__icon .badge-svg{width:52px;height:52px}
+  .footer__inner{padding:24px 20px 30px}
+}
+@media (max-width:430px){
+  .hero__cta{gap:10px}
+  .stat__value{font-size:1.9rem}
+  .tline{grid-template-columns:76px minmax(0,1fr);font-size:12px}
+  .fact{grid-template-columns:1fr;gap:3px}
+  .skill{min-width:96px}
+}
+
+/* Phones and reduced-motion get a static wrapped grid instead of the moving rows. */
+@media (max-width:760px),(prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask-image:none;mask-image:none;overflow:visible;padding:0}
+  .marquee__track{animation:none !important;flex-wrap:wrap;width:auto;justify-content:center;transform:none !important}
+  .marquee__group{flex-wrap:wrap;justify-content:center;width:auto;padding-right:0;column-gap:16px;row-gap:18px;max-width:100%}
+  .marquee__group[data-clone="true"],.skill[data-repeat="true"]{display:none}
+  #marquee{gap:24px}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .caret,.dot-live::after{display:none}
+  .skill,.skill__tile,.project__card,.contact-card,.btn{transition:none}
+  .skill:hover .skill__tile,.skill:focus-visible .skill__tile,.contact-card:hover,.contact-card:focus-visible,.btn:hover{transform:none}
+  .project__card{transform:none !important}
+  .project__glow{display:none}
+  .modal__backdrop{transition:none}
+  .modal__close:hover{transform:none}
+  .skill.is-leaving,.skill.is-entering{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="page">
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Tuhin Kanti Ghosh, home"><span class="u">tuhin</span><span class="m">@</span><span class="h">ghosh</span><span class="m">:~</span><span class="c">$</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="#about">about</a>
+      <a class="nav__link" href="#stats">stats</a>
+      <a class="nav__link" href="#skills">skills</a>
+      <a class="nav__link" href="#projects">projects</a>
+      <a class="nav__link" href="#contact">contact</a>
+      <a class="nav__link nav__link--ext" href="https://github.com/tuhin-kanti-ghosh" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in new tab">GitHub<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><path d="M5.5 3h7.5v7.5M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <p class="prompt">whoami</p>
+      <h1 id="hero-title">Tuhin Kanti <span class="grad">Ghosh</span></h1>
+      <p class="hero__focus">
+        <span class="hero__focus-label">focus:</span>
+        <span class="typed" id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>
+        <span class="sr-only">Focus areas: Cloud Security, Gen AI Security, DevSecOps and Open Source.</span>
+      </p>
+      <p class="hero__lede">BSc student in <strong>Advanced Networking and Cyber Security</strong>, targeting <strong>Cloud and DevOps engineering</strong>. I take cloud infrastructure and LLM applications apart to find how they fail, then build the controls that keep them safe.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#projects">Explore my work</a>
+        <a class="btn btn--ghost" href="https://github.com/tuhin-kanti-ghosh" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M5.5 3h7.5v7.5M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <p class="hero__avail"><span class="dot-live" aria-hidden="true"></span>Open to Cloud / DevOps internship opportunities</p>
+    </div>
+    <aside class="terminal reveal" aria-label="Current focus at a glance">
+      <div class="terminal__inner">
+        <div class="terminal__bar" aria-hidden="true"><i></i><i></i><i></i><span class="terminal__title">focus.txt</span></div>
+        <dl class="terminal__body">
+          <div class="tline"><dt>focus</dt><dd>Cloud Security · Gen AI Security</dd></div>
+          <div class="tline"><dt>target</dt><dd>Cloud / DevOps engineering</dd></div>
+          <div class="tline"><dt>stack</dt><dd>AWS · Kubernetes · Terraform · Python</dd></div>
+          <div class="tline"><dt>building</dt><dd>SBOM &amp; vulnerability scanning, LLM red-team experiments</dd></div>
+          <div class="tline"><dt>open to</dt><dd>Cloud / DevOps internships <em>&amp; open source</em></dd></div>
+        </dl>
+        <p class="terminal__foot"><span aria-hidden="true">$</span> tail -f focus.txt <b>— live</b></p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="section__head reveal">
+      <p class="prompt">cat about.md</p>
+      <h2 id="about-title">About</h2>
+    </div>
+    <div class="about">
+      <div class="about__copy reveal">
+        <p>I'm Tuhin, a BSc student in <strong>Advanced Networking and Cyber Security</strong> working toward <span class="hl">Cloud Security</span> and <span class="hl2">Gen AI (LLM) Security</span>. I learn by taking systems apart: hardening cloud accounts and Kubernetes clusters, building CI pipelines that catch vulnerabilities before merge, and red-teaming LLM apps for prompt injection and unsafe retrieval. Then I write tools and notes so the next person does not have to start from zero.</p>
+        <p>My goal is <span class="hl3">Cloud / DevOps engineering</span> — the person teams trust to make infrastructure and AI deployments fast, observable and secure by default.</p>
+      </div>
+      <dl class="facts reveal" style="--d:90ms">
+        <div class="fact"><dt>Studying</dt><dd>BSc, Advanced Networking and Cyber Security</dd></div>
+        <div class="fact"><dt>Focus</dt><dd>Cloud Security and Gen AI (LLM) Security</dd></div>
+        <div class="fact"><dt>Target role</dt><dd>Cloud / DevOps engineering</dd></div>
+        <div class="fact"><dt>Toolkit</dt><dd>AWS, Kubernetes, Terraform, Docker, Python, Go, Bash</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="stats" aria-labelledby="stats-title">
+    <div class="section__head reveal">
+      <p class="prompt">cat stats.json</p>
+      <h2 id="stats-title">By the numbers</h2>
+      <p class="lede">Pulled from GitHub by a scheduled GitHub Action in this repository. Commits come from my contribution history; pull requests, repositories, stars and followers are live counts.</p>
+    </div>
+    <div id="stats-empty" class="empty reveal" role="status" aria-live="polite">
+      <strong>Loading GitHub stats…</strong>
+      <span>Numbers are generated by the daily stats workflow.</span>
+    </div>
+    <div id="stats-panel" class="stats-panel" hidden>
+      <div class="stats-grid">
+        <div class="stat"><span class="stat__value" data-stat="commits">—</span><span class="stat__label">contributions (commits)</span></div>
+        <div class="stat"><span class="stat__value" data-stat="prsOpened">—</span><span class="stat__label">pull requests opened</span></div>
+        <div class="stat"><span class="stat__value" data-stat="prsMerged">—</span><span class="stat__label">pull requests merged</span></div>
+        <div class="stat"><span class="stat__value" data-stat="publicRepos">—</span><span class="stat__label">public repositories</span></div>
+        <div class="stat"><span class="stat__value" data-stat="stars">—</span><span class="stat__label">total stars</span></div>
+        <div class="stat"><span class="stat__value" data-stat="followers">—</span><span class="stat__label">followers</span></div>
+      </div>
+    </div>
+    <p class="stats-meta" id="stats-meta" hidden></p>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="section__head reveal">
+      <p class="prompt">ls ~/skills</p>
+      <h2 id="skills-title">Skills in motion</h2>
+      <p class="lede">Cloud, Kubernetes, DevSecOps, Gen AI security, languages and networking. Select any icon for details.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter skills by category">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="cloud" aria-pressed="false">Cloud Security</button>
+      <button class="filter" type="button" data-filter="k8s" aria-pressed="false">Kubernetes and Containers</button>
+      <button class="filter" type="button" data-filter="genai" aria-pressed="false">Gen AI Security</button>
+      <button class="filter" type="button" data-filter="devsecops" aria-pressed="false">DevSecOps</button>
+      <button class="filter" type="button" data-filter="langs" aria-pressed="false">Languages</button>
+      <button class="filter" type="button" data-filter="netlinux" aria-pressed="false">Networking and Linux</button>
+    </div>
+    <div id="marquee" role="group" aria-label="Skills"></div>
+    <p class="skills-hint">Hover a row to pause · select any icon for details</p>
+    <p class="sr-only" id="skill-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="section__head reveal">
+      <p class="prompt">curl repos.json</p>
+      <h2 id="projects-title">Projects</h2>
+      <p class="lede">Loaded straight from my public GitHub repositories — pinned repos with the <code>featured</code> topic first, then sorted by most recent push. Forks, archived repos and hidden repos are left out.</p>
+    </div>
+    <div id="projects-state" class="empty" role="status" aria-live="polite">
+      <strong>Loading repositories…</strong>
+      <span>Repositories are generated by the daily stats workflow.</span>
+    </div>
+    <div id="project-grid" class="projects-grid" hidden></div>
+    <div class="projects-more">
+      <a class="btn btn--ghost" href="https://github.com/tuhin-kanti-ghosh?tab=repositories" target="_blank" rel="noopener noreferrer">View all repositories<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M5.5 3h7.5v7.5M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="section__head reveal">
+      <p class="prompt">whois tuhin</p>
+      <h2 id="contact-title">Let's talk</h2>
+      <p class="lede">Open to Cloud / DevOps internships, open-source collaboration and anything involving cloud or LLM security.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <a class="contact-card" style="--c-rgb:34,227,255" href="https://github.com/tuhin-kanti-ghosh" target="_blank" rel="noopener noreferrer" aria-label="GitHub: github.com/tuhin-kanti-ghosh, opens in new tab">
+        <span class="contact-card__icon" aria-hidden="true">GH</span>
+        <span class="contact-card__body"><span class="contact-card__label">GitHub</span><span class="contact-card__value">github.com/tuhin-kanti-ghosh</span></span>
+        <svg class="contact-card__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5.5 3h7.5v7.5M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="contact-card" style="--c-rgb:167,139,250" href="https://www.linkedin.com/in/tuhin-kanti-ghosh-1062b8394" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: Tuhin Kanti Ghosh, opens in new tab">
+        <span class="contact-card__icon" aria-hidden="true">in</span>
+        <span class="contact-card__body"><span class="contact-card__label">LinkedIn</span><span class="contact-card__value">linkedin.com/in/tuhin-kanti-ghosh-1062b8394</span></span>
+        <svg class="contact-card__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5.5 3h7.5v7.5M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="contact-card" style="--c-rgb:77,255,166" href="https://medium.com/@tkantighosh4" target="_blank" rel="noopener noreferrer" aria-label="Medium: medium.com/@tkantighosh4, opens in new tab">
+        <span class="contact-card__icon" aria-hidden="true">M</span>
+        <span class="contact-card__body"><span class="contact-card__label">Medium</span><span class="contact-card__value">medium.com/@tkantighosh4</span></span>
+        <svg class="contact-card__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5.5 3h7.5v7.5M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="contact-card" style="--c-rgb:255,209,102" href="mailto:tkantighosh4@gmail.com" aria-label="Email: tkantighosh4@gmail.com">
+        <span class="contact-card__icon" aria-hidden="true">@</span>
+        <span class="contact-card__body"><span class="contact-card__label">Email</span><span class="contact-card__value">tkantighosh4@gmail.com</span></span>
+        <svg class="contact-card__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5.5 3h7.5v7.5M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© <span id="year">2026</span> Tuhin Kanti Ghosh</span>
+    <span>Hand-built with HTML, CSS and JavaScript — no frameworks.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+</div>
+
+<div class="modal" id="skill-modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" tabindex="-1">
+    <button class="modal__close" type="button" aria-label="Close skill details" data-close>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal__head">
+      <div class="modal__icon" id="modal-icon" aria-hidden="true"></div>
+      <div>
+        <p class="modal__cat" id="modal-cat"></p>
+        <h3 class="modal__title" id="modal-title">Skill details</h3>
+      </div>
+    </div>
+    <div class="modal__divider" aria-hidden="true"></div>
+    <p class="modal__desc" id="modal-desc"></p>
+    <p class="modal__hint"><kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const USERNAME = 'tuhin-kanti-ghosh';
+  const GROUP_LABELS = {
+    cloud: 'Cloud Security',
+    k8s: 'Kubernetes and Containers',
+    genai: 'Gen AI Security',
+    devsecops: 'DevSecOps',
+    langs: 'Languages',
+    netlinux: 'Networking and Linux'
+  };
+  const STAR_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2.1.7-4.3-3.1-3 4.3-.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  const FORK_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="3.5" r="1.7"/><circle cx="11.5" cy="3.5" r="1.7"/><circle cx="8" cy="12.5" r="1.7"/><path d="M4.5 5.2v1.3c0 1.2.9 2 2 2h3c1.1 0 2-.8 2-2V5.2M8 8.5v2.3"/></g></svg>';
+  const ARROW_SVG = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M5.5 3h7.5v7.5M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // GitHub linguist colours, used for the language dot on project cards.
+  const LANGUAGE_COLORS = {
+    Python: '#3572A5', Go: '#00ADD8', Rust: '#dea584', TypeScript: '#3178c6', JavaScript: '#f1e05a',
+    Shell: '#89e051', Bash: '#89e051', HTML: '#e34c26', CSS: '#563d7c', SCSS: '#c6538c',
+    Dockerfile: '#384d54', HCL: '#844FBA', C: '#555555', 'C++': '#f34b7d', 'C#': '#178600',
+    Java: '#b07219', Ruby: '#701516', PHP: '#4F5D95', Vue: '#41b883', Svelte: '#ff3e00',
+    Makefile: '#427819', PowerShell: '#012456', Kotlin: '#A97BFF', Swift: '#F05138', Lua: '#000080',
+    'Jupyter Notebook': '#DA5B0B', Nix: '#7e7eff', YAML: '#cb171e', Astro: '#ff5a03'
+  };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function hexToRgb(hex) {
+    let h = String(hex || '#22e3ff').replace('#', '');
+    if (h.length === 3) h = h.split('').map(c => c + c).join('');
+    const n = parseInt(h, 16) || 0;
+    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+  }
+
+  /* ---------- icons ---------- */
+  let badgeUid = 0;
+  function badgeSvg(text, color) {
+    const id = 'sb' + (++badgeUid);
+    const fs = text.length > 2 ? 13 : 16;
+    return `<svg class="badge-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">` +
+      `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${esc(color)}" stop-opacity=".48"/><stop offset=".55" stop-color="${esc(color)}" stop-opacity=".12"/><stop offset="1" stop-color="#070b10"/></linearGradient></defs>` +
+      `<rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#070b10"/>` +
+      `<rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="url(#${id})" stroke="${esc(color)}" stroke-opacity=".78" stroke-width="1.5"/>` +
+      `<text x="24" y="24.5" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="700" font-size="${fs}" letter-spacing=".3" fill="#f3f6f9">${esc(text)}</text>` +
+      `</svg>`;
+  }
+  function iconMarkup(skill) {
+    if (skill.icon) {
+      return `<img src="${esc(skill.icon)}" alt="" width="36" height="36" loading="lazy" decoding="async" draggable="false">`;
+    }
+    return badgeSvg(skill.badge, skill.color);
+  }
+
+  // Badge SVGs reference gradients by id; copied nodes (marquee clones, flying icons) need their own ids.
+  let copyUid = 0;
+  function uniquifySvgIds(root) {
+    const suffix = 'x' + (++copyUid);
+    $$('[id]', root).forEach(el => {
+      const old = el.id;
+      el.id = old + suffix;
+      $$(`[fill="url(#${old})"]`, root).forEach(node => node.setAttribute('fill', `url(#${el.id})`));
+    });
+  }
+
+  /* ---------- skills marquee + filters ---------- */
+  const marqueeEl = $('#marquee');
+  const hintEl = $('.skills-hint');
+  const filterButtons = $$('.filter');
+  const ROW_DURATIONS = [54, 40, 66];
+  const ROW_DIRS = ['ltr', 'rtl', 'ltr'];
+  let activeFilter = 'all';
+  let filterTimer = 0;
+  let lastBuiltWidth = 0;
+  let lastEntryCount = SKILLS.length;
+
+  function updateHint() {
+    if (!hintEl) return;
+    const countText = activeFilter === 'all'
+      ? `Showing all ${SKILLS.length} skills`
+      : `Showing ${lastEntryCount} of ${SKILLS.length} skills in ${GROUP_LABELS[activeFilter]}`;
+    const tail = reduceQuery.matches || window.matchMedia('(max-width: 760px)').matches
+      ? 'select any icon for details'
+      : 'hover a row to pause · select any icon for details';
+    hintEl.textContent = `${countText} · ${tail}`;
+  }
+
+  function skillButton(skill, idx, { repeat = false, clone = false } = {}) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'skill';
+    btn.dataset.skill = String(idx);
+    btn.style.setProperty('--c', skill.color);
+    btn.style.setProperty('--c-rgb', hexToRgb(skill.color));
+    btn.innerHTML = `<span class="skill__tile" aria-hidden="true">${iconMarkup(skill)}</span><span class="skill__name">${esc(skill.short || skill.name)}</span>`;
+    if (clone || repeat) {
+      btn.tabIndex = -1;
+      btn.setAttribute('aria-hidden', 'true');
+    } else {
+      btn.setAttribute('aria-label', `${skill.name} — ${GROUP_LABELS[skill.group]}. Open details`);
+    }
+    if (repeat) btn.dataset.repeat = 'true';
+    return btn;
+  }
+
+  function buildMarquee({ animate = true } = {}) {
+    const entries = SKILLS.map((s, i) => [s, i]).filter(([s]) => activeFilter === 'all' || s.group === activeFilter);
+    marqueeEl.innerHTML = '';
+    const rows = [[], [], []];
+    entries.forEach((entry, i) => rows[i % 3].push(entry));
+    const reduced = reduceQuery.matches;
+    rows.forEach((row, r) => {
+      if (!row.length) return;
+      const m = document.createElement('div');
+      m.className = 'marquee';
+      m.dataset.dir = ROW_DIRS[r];
+      const track = document.createElement('div');
+      track.className = 'marquee__track';
+      track.style.setProperty('--dur', ROW_DURATIONS[r] + 's');
+      const group = document.createElement('div');
+      group.className = 'marquee__group';
+      row.forEach(([s, i]) => group.appendChild(skillButton(s, i)));
+      track.appendChild(group);
+      m.appendChild(track);
+      marqueeEl.appendChild(m);
+      if (reduced) return; // wrapped, static layout needs one copy only
+      // Repeat enough items so one group is wider than the viewport, then clone it for a seamless -50% loop.
+      const minWidth = marqueeEl.clientWidth + 140;
+      let guard = 0;
+      while (group.scrollWidth < minWidth && guard < 12) {
+        row.forEach(([s, i]) => group.appendChild(skillButton(s, i, { repeat: true })));
+        guard++;
+      }
+      const clone = group.cloneNode(true);
+      uniquifySvgIds(clone);
+      clone.dataset.clone = 'true';
+      clone.setAttribute('aria-hidden', 'true');
+      $$('.skill', clone).forEach(b => { b.tabIndex = -1; });
+      // Put the accessible group where the loop starts (-50% for ltr, 0 for rtl) so keyboard users land on visible icons.
+      if (ROW_DIRS[r] === 'ltr') track.append(clone, group); else track.append(group, clone);
+    });
+    if (animate && !reduced) {
+      $$('.skill', marqueeEl).forEach(b => b.classList.add('is-entering'));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        $$('.skill.is-entering', marqueeEl).forEach(b => b.classList.remove('is-entering'));
+      }));
+    }
+    lastBuiltWidth = marqueeEl.clientWidth;
+    lastEntryCount = entries.length;
+    updateHint();
+  }
+
+  function applyFilter(next) {
+    if (next === activeFilter) return;
+    activeFilter = next;
+    filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === next)));
+    const count = next === 'all' ? SKILLS.length : SKILLS.filter(s => s.group === next).length;
+    const status = $('#skill-status');
+    if (status) status.textContent = `Showing ${count} skills in ${next === 'all' ? 'all categories' : GROUP_LABELS[next]}.`;
+    clearTimeout(filterTimer);
+    const current = $$('.skill', marqueeEl);
+    if (reduceQuery.matches || !current.length) {
+      buildMarquee({ animate: false });
+      return;
+    }
+    current.forEach(b => { b.classList.add('is-leaving'); b.tabIndex = -1; });
+    filterTimer = setTimeout(() => buildMarquee({ animate: true }), 210);
+  }
+
+  filterButtons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+
+  // Keyboard focus can reach an icon that has already scrolled out of its clipped row.
+  // Snap that row back to its loop-start layout (accessible group visible) and scroll within the row if needed.
+  function ensureSkillVisible(btn) {
+    if (reduceQuery.matches) return;
+    const row = btn.closest('.marquee');
+    if (!row || state.open || state.closing || document.activeElement !== btn) return;
+    const isClipped = () => {
+      const r = row.getBoundingClientRect();
+      const b = btn.getBoundingClientRect();
+      return b.left < r.left - 4 || b.right > r.right + 4;
+    };
+    if (!isClipped() && !row.classList.contains('is-paused-start')) return;
+    if (!row.classList.contains('is-paused-start')) {
+      row.classList.add('is-paused-start');
+      row.scrollLeft = 0;
+    }
+    const r = row.getBoundingClientRect();
+    const b = btn.getBoundingClientRect();
+    if (b.right > r.right - 8) row.scrollLeft += Math.ceil(b.right - r.right + 32);
+    else if (b.left < r.left + 8) row.scrollLeft += Math.floor(b.left - r.left - 32);
+  }
+  marqueeEl.addEventListener('focusin', e => {
+    const btn = e.target.closest && e.target.closest('.skill');
+    if (!btn) return;
+    requestAnimationFrame(() => ensureSkillVisible(btn));
+  });
+  marqueeEl.addEventListener('focusout', () => {
+    setTimeout(() => {
+      $$('.marquee.is-paused-start', marqueeEl).forEach(row => {
+        if (!row.contains(document.activeElement)) {
+          row.classList.remove('is-paused-start');
+          row.scrollLeft = 0;
+        }
+      });
+    }, 0);
+  });
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      updateHint();
+      if (reduceQuery.matches) return;
+      if (Math.abs(marqueeEl.clientWidth - lastBuiltWidth) > 100) buildMarquee({ animate: false });
+    }, 220);
+  });
+
+  /* ---------- skill modal ---------- */
+  const modal = $('#skill-modal');
+  const modalCard = $('.modal__card', modal);
+  const modalIcon = $('#modal-icon');
+  const modalCat = $('#modal-cat');
+  const modalTitle = $('#modal-title');
+  const modalDesc = $('#modal-desc');
+  const closeBtn = $('.modal__close', modal);
+  const page = $('#page');
+  const state = { open: false, closing: false, trigger: null, returnFocus: null, skill: null, fly: null };
+
+  const waitAnim = anim => (anim && anim.finished ? anim.finished.catch(() => {}) : Promise.resolve());
+
+  function openSkill(idx, trigger) {
+    if (state.open || state.closing) return;
+    const skill = SKILLS[Number(idx)];
+    if (!skill) return;
+    state.open = true;
+    state.skill = skill;
+    state.trigger = trigger;
+
+    const rgb = hexToRgb(skill.color);
+    modalCard.style.setProperty('--c', skill.color);
+    modalCard.style.setProperty('--c-rgb', rgb);
+    modalCat.textContent = GROUP_LABELS[skill.group] || '';
+    modalTitle.textContent = skill.name;
+    modalDesc.textContent = skill.desc;
+    modalIcon.innerHTML = iconMarkup(skill);
+
+    const primary = $(`.skill[data-skill="${Number(idx)}"]:not([tabindex="-1"])`, marqueeEl);
+    state.returnFocus = primary || trigger;
+
+    const originTile = $('.skill__tile', trigger);
+    const originRect = originTile ? originTile.getBoundingClientRect() : null;
+    modal.hidden = false;
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
+    document.documentElement.classList.add('modal-open');
+    page.inert = true;
+    marqueeEl.classList.add('is-locked');
+
+    const slotRect = modalIcon.getBoundingClientRect();
+    const reduced = reduceQuery.matches;
+    if (!reduced && originRect && slotRect.width > 0) {
+      const fly = document.createElement('div');
+      fly.className = 'fly-icon';
+      fly.style.setProperty('--c', skill.color);
+      fly.style.setProperty('--c-rgb', rgb);
+      fly.style.top = originRect.top + 'px';
+      fly.style.left = originRect.left + 'px';
+      fly.style.width = originRect.width + 'px';
+      fly.style.height = originRect.height + 'px';
+      fly.innerHTML = originTile.outerHTML;
+      uniquifySvgIds(fly);
+      document.body.appendChild(fly);
+      state.fly = fly;
+      trigger.classList.add('is-source');
+      modalIcon.classList.add('is-waiting');
+
+      const dx = (slotRect.left + slotRect.width / 2) - (originRect.left + originRect.width / 2);
+      const dy = (slotRect.top + slotRect.height / 2) - (originRect.top + originRect.height / 2);
+      const scale = slotRect.width / originRect.width;
+      const flight = fly.animate([
+        { transform: 'translate3d(0,0,0) scale(1)' },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }
+      ], { duration: 560, easing: 'cubic-bezier(.34,1.45,.5,1)', fill: 'forwards' });
+      const settle = () => {
+        if (state.fly === fly) {
+          fly.remove();
+          state.fly = null;
+          modalIcon.classList.remove('is-waiting');
+        }
+      };
+      flight.finished.then(settle, settle);
+
+      modalCard.animate([
+        { opacity: 0, transform: 'translateY(18px) scale(.94)' },
+        { opacity: 1, transform: 'translateY(0) scale(1)' }
+      ], { duration: 420, delay: 70, easing: 'cubic-bezier(.22,1.15,.36,1)', fill: 'backwards' });
+    } else if (!reduced) {
+      modalCard.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    }
+    closeBtn.focus({ preventScroll: true });
+  }
+
+  function closeSkill({ restoreFocus = true } = {}) {
+    if (!state.open || state.closing) return Promise.resolve();
+    state.closing = true;
+    const skill = state.skill;
+    const trigger = state.trigger;
+    const returnFocus = state.returnFocus;
+    const reduced = reduceQuery.matches;
+
+    if (state.fly) { state.fly.remove(); state.fly = null; }
+    modalIcon.classList.remove('is-waiting');
+    const slotRect = modalIcon.getBoundingClientRect();
+    const originTile = trigger ? $('.skill__tile', trigger) : null;
+    const originRect = originTile ? originTile.getBoundingClientRect() : null;
+
+    const finish = fly => {
+      if (fly) fly.remove();
+      modal.hidden = true;
+      modal.classList.remove('is-open');
+      modalIcon.classList.remove('is-waiting');
+      if (trigger) trigger.classList.remove('is-source');
+      page.inert = false;
+      document.documentElement.classList.remove('modal-open');
+      marqueeEl.classList.remove('is-locked');
+      state.open = false;
+      state.closing = false;
+      state.skill = null;
+      state.trigger = null;
+      state.returnFocus = null;
+      if (restoreFocus && returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
+    };
+
+    if (reduced || !originRect || !slotRect.width) {
+      finish(null);
+      return Promise.resolve();
+    }
+
+    const outCard = modalCard.animate([
+      { opacity: 1, transform: 'translateY(0) scale(1)' },
+      { opacity: 0, transform: 'translateY(12px) scale(.96)' }
+    ], { duration: 180, easing: 'cubic-bezier(.4,0,.7,.2)' });
+    modal.classList.remove('is-open');
+
+    return waitAnim(outCard).then(() => new Promise(resolve => {
+      modal.hidden = true;
+      // Page stays inert and the marquee stays locked until the icon lands back on its origin.
+      const fly = document.createElement('div');
+      fly.className = 'fly-icon';
+      fly.style.setProperty('--c', skill.color);
+      fly.style.setProperty('--c-rgb', hexToRgb(skill.color));
+      fly.style.top = slotRect.top + 'px';
+      fly.style.left = slotRect.left + 'px';
+      fly.style.width = slotRect.width + 'px';
+      fly.style.height = slotRect.height + 'px';
+      fly.innerHTML = originTile.outerHTML;
+      uniquifySvgIds(fly);
+      document.body.appendChild(fly);
+      const dx = (originRect.left + originRect.width / 2) - (slotRect.left + slotRect.width / 2);
+      const dy = (originRect.top + originRect.height / 2) - (slotRect.top + slotRect.height / 2);
+      const scale = originRect.width / slotRect.width;
+      const flight = fly.animate([
+        { transform: 'translate3d(0,0,0) scale(1)' },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` }
+      ], { duration: 400, easing: 'cubic-bezier(.3,.7,.25,1)', fill: 'forwards' });
+      const done = () => { finish(fly); resolve(); };
+      flight.finished.then(done, done);
+    }));
+  }
+
+  marqueeEl.addEventListener('click', e => {
+    const btn = e.target.closest('.skill');
+    if (!btn || !marqueeEl.contains(btn)) return;
+    openSkill(btn.dataset.skill, btn);
+  });
+  modal.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) closeSkill();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.open && !state.closing) {
+      e.preventDefault();
+      closeSkill();
+    }
+  });
+  modal.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !state.open) return;
+    const focusables = $$('a[href], button:not([disabled])', modalCard).filter(el => el.offsetParent !== null);
+    if (!focusables.length) { e.preventDefault(); modalCard.focus(); return; }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (!modalCard.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === modalCard)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  let revealIO = null;
+  function observeReveals(root = document) {
+    const els = $$('.reveal:not(.in)', root);
+    if (!els.length) return;
+    if (reduceQuery.matches || !('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('in'));
+      return;
+    }
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    }
+    els.forEach(el => revealIO.observe(el));
+  }
+
+  /* ---------- stats.json ---------- */
+  function initStats() {
+    const panel = $('#stats-panel');
+    const empty = $('#stats-empty');
+    const meta = $('#stats-meta');
+    const values = $$('.stat__value', panel);
+    let stats = null;
+    let visible = false;
+    let ran = false;
+
+    function showEmpty() {
+      empty.hidden = false;
+      empty.innerHTML = '<strong>No stats yet</strong><span><code>stats.json</code> has not been generated. Open the repository Actions tab, run the <em>Update GitHub stats</em> workflow once, then refresh this page.</span>';
+      panel.hidden = true;
+      meta.hidden = true;
+    }
+    function runCountUp() {
+      if (!stats || ran || !visible) return;
+      ran = true;
+      if (reduceQuery.matches) {
+        values.forEach((el, i) => { el.textContent = stats[i].toLocaleString('en-US'); });
+        return;
+      }
+      const start = performance.now();
+      const dur = 1250;
+      const tick = now => {
+        const t = Math.min(1, (now - start) / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        values.forEach((el, i) => { el.textContent = Math.round(stats[i] * e).toLocaleString('en-US'); });
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            visible = true;
+            io.disconnect();
+            runCountUp();
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(panel);
+    } else {
+      visible = true;
+    }
+
+    fetch('stats.json', { cache: 'no-store' })
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(data => {
+        const s = data && data.stats;
+        const keys = ['commits', 'prsOpened', 'prsMerged', 'publicRepos', 'stars', 'followers'];
+        if (!s || !keys.every(k => typeof s[k] === 'number' && isFinite(s[k]))) throw new Error('Invalid stats.json');
+        stats = keys.map(k => s[k]);
+        values.forEach((el, i) => { el.dataset.target = String(stats[i]); el.textContent = '0'; });
+        empty.hidden = true;
+        panel.hidden = false;
+        meta.hidden = false;
+        const when = data.generatedAt ? new Date(data.generatedAt) : null;
+        const stamp = when && !isNaN(when)
+          ? when.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })
+          : 'recently';
+        meta.textContent = `Live from GitHub · updated ${stamp} · commits are all-time contributions`;
+        runCountUp();
+      })
+      .catch(showEmpty);
+  }
+
+  /* ---------- repos.json -> projects ---------- */
+  function timeAgo(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    const s = Math.max(0, (Date.now() - d.getTime()) / 1000);
+    const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+    for (const [name, sec] of units) {
+      const v = Math.floor(s / sec);
+      if (v >= 1) return `${v} ${name}${v > 1 ? 's' : ''} ago`;
+    }
+    return 'just now';
+  }
+
+  function bindTilt(card, inner) {
+    if (!inner) return;
+    card.addEventListener('pointermove', e => {
+      if (reduceQuery.matches || !finePointer.matches) return;
+      const r = inner.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      inner.style.setProperty('--ry', ((px - .5) * 7).toFixed(2) + 'deg');
+      inner.style.setProperty('--rx', ((.5 - py) * 7).toFixed(2) + 'deg');
+      inner.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      inner.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => {
+      inner.style.setProperty('--rx', '0deg');
+      inner.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  function repoCard(repo, i) {
+    const name = String(repo.name);
+    const url = repo.url || `https://github.com/${USERNAME}/${encodeURIComponent(name)}`;
+    const rawTopics = Array.isArray(repo.topics) ? repo.topics.map(String) : [];
+    const featured = rawTopics.includes('featured');
+    const topics = rawTopics.filter(t => t && t !== 'featured' && t !== 'hide-from-site').slice(0, 5);
+    const lang = repo.language || (repo.primaryLanguage && repo.primaryLanguage.name) || '';
+    const lc = LANGUAGE_COLORS[lang] || '#8b949e';
+    const stars = Number(repo.stars) || 0;
+    const forks = Number(repo.forks) || 0;
+    const updatedRaw = repo.updatedAt || repo.pushedAt || '';
+    const dt = updatedRaw ? new Date(updatedRaw) : null;
+    const updatedLabel = dt && !isNaN(dt) ? timeAgo(updatedRaw) : '';
+    const desc = repo.description ? esc(repo.description) : '<span class="project__nodesc">No description provided.</span>';
+    return `
+      <article class="project reveal" style="--d:${(i % 2) * 80}ms">
+        <div class="project__card">
+          <div class="project__glow" aria-hidden="true"></div>
+          <div class="project__top">
+            <span class="project__path">~/repos/${esc(name)}</span>
+            ${featured ? '<span class="project__pin">featured</span>' : ''}
+          </div>
+          <h3 class="project__title"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></h3>
+          <p class="project__desc">${desc}</p>
+          ${topics.length ? `<ul class="project__topics" aria-label="Topics">${topics.map(t => `<li class="topic">${esc(t)}</li>`).join('')}</ul>` : ''}
+          <div class="project__meta">
+            ${lang ? `<span class="meta-item" title="Primary language"><span class="lang-dot" style="--lc:${esc(lc)}" aria-hidden="true"></span>${esc(lang)}</span>` : ''}
+            <span class="meta-item" title="${stars} stars">${STAR_SVG}<span>${stars.toLocaleString('en-US')}</span><span class="sr-only"> stars</span></span>
+            <span class="meta-item" title="${forks} forks">${FORK_SVG}<span>${forks.toLocaleString('en-US')}</span><span class="sr-only"> forks</span></span>
+            ${updatedLabel ? `<span class="meta-item" title="Last updated ${esc(dt.toISOString().slice(0, 10))}">Updated ${updatedLabel}</span>` : ''}
+          </div>
+          <div class="project__foot">
+            <a class="repo-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)} on GitHub, opens in new tab">View repository ${ARROW_SVG}</a>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function initProjects() {
+    const grid = $('#project-grid');
+    const stateEl = $('#projects-state');
+    const showEmpty = (title, text) => {
+      stateEl.hidden = false;
+      stateEl.innerHTML = `<strong>${esc(title)}</strong><span>${text}</span>`;
+      grid.hidden = true;
+      grid.innerHTML = '';
+    };
+
+    fetch('repos.json', { cache: 'no-store' })
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(data => {
+        const list = Array.isArray(data) ? data : (data && data.repos);
+        if (!Array.isArray(list)) throw new Error('Invalid repos.json');
+        const eligible = list.filter(r => {
+          if (!r || !r.name) return false;
+          if (r.fork || r.archived) return false;
+          if (String(r.name).toLowerCase() === USERNAME) return false; // profile repo
+          if (Array.isArray(r.topics) && r.topics.includes('hide-from-site')) return false;
+          return true;
+        });
+        eligible.sort((a, b) => {
+          const fa = Array.isArray(a.topics) && a.topics.includes('featured') ? 1 : 0;
+          const fb = Array.isArray(b.topics) && b.topics.includes('featured') ? 1 : 0;
+          if (fa !== fb) return fb - fa;
+          return new Date(b.pushedAt || b.updatedAt || 0) - new Date(a.pushedAt || a.updatedAt || 0);
+        });
+        const top = eligible.slice(0, 6);
+        if (!top.length) {
+          showEmpty('No repositories to show', 'Public repositories that are not forks or archived will appear here automatically.');
+          return;
+        }
+        grid.innerHTML = top.map(repoCard).join('');
+        grid.hidden = false;
+        stateEl.hidden = true;
+        $$('.project', grid).forEach(card => bindTilt(card, $('.project__card', card)));
+        observeReveals(grid);
+      })
+      .catch(() => {
+        showEmpty('No repositories yet', '<code>repos.json</code> has not been generated. Open the repository Actions tab, run the <em>Update GitHub stats</em> workflow once, then refresh this page.');
+      });
+  }
+
+  /* ---------- canvas background: drifting particles + links over a dot grid ---------- */
+  function initCanvas() {
+    const canvas = $('#bg');
+    const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    if (!ctx) return;
+    const COLORS = [[34, 227, 255], [167, 139, 250], [77, 255, 166]];
+    const pointer = { x: -9999, y: -9999, active: false };
+    let W = 0, H = 0, particles = [], raf = 0, last = 0, running = false;
+
+    function seed() {
+      particles = [];
+      if (reduceQuery.matches) return;
+      const count = Math.max(18, Math.min(60, Math.round((W * H) / 26000)));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * 22, vy: (Math.random() - .5) * 22,
+          r: 1 + Math.random() * 1.6,
+          c: COLORS[i % COLORS.length],
+          tw: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    function drawGrid() {
+      const gap = 56;
+      ctx.fillStyle = 'rgba(148,163,184,.13)';
+      for (let x = (W % gap) / 2; x < W; x += gap) {
+        for (let y = (H % gap) / 2; y < H; y += gap) ctx.fillRect(x - .75, y - .75, 1.5, 1.5);
+      }
+    }
+    function drawStill() {
+      ctx.clearRect(0, 0, W, H);
+      drawGrid();
+    }
+    function drawFrame() {
+      ctx.clearRect(0, 0, W, H);
+      drawGrid();
+      const linkDist = 128, maxD = 132;
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < linkDist * linkDist) {
+            const alpha = ((1 - Math.sqrt(d2) / linkDist) * .16).toFixed(3);
+            ctx.strokeStyle = `rgba(${a.c[0]},${a.c[1]},${a.c[2]},${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        if (pointer.active) {
+          const dx = a.x - pointer.x, dy = a.y - pointer.y, d2 = dx * dx + dy * dy;
+          if (d2 < maxD * maxD) {
+            const alpha = ((1 - Math.sqrt(d2) / maxD) * .28).toFixed(3);
+            ctx.strokeStyle = `rgba(${a.c[0]},${a.c[1]},${a.c[2]},${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+          }
+        }
+        const tw = .65 + .35 * Math.sin(a.tw);
+        ctx.fillStyle = `rgba(${a.c[0]},${a.c[1]},${a.c[2]},${(.10 * tw).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r * 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(${a.c[0]},${a.c[1]},${a.c[2]},${(.62 * tw).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function tick(now) {
+      if (!running) return;
+      const dt = Math.min(.05, ((now - last) / 1000) || .016);
+      last = now;
+      for (const p of particles) {
+        p.x += p.vx * dt; p.y += p.vy * dt; p.tw += dt * 1.3;
+        if (p.x < -20) p.x = W + 20; else if (p.x > W + 20) p.x = -20;
+        if (p.y < -20) p.y = H + 20; else if (p.y > H + 20) p.y = -20;
+      }
+      drawFrame();
+      raf = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (running || reduceQuery.matches || document.hidden) return;
+      running = true;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+    function stop() {
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+      if (reduceQuery.matches) drawStill(); else drawFrame();
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; }, { passive: true });
+    window.addEventListener('pointerout', e => { if (!e.relatedTarget) pointer.active = false; });
+    window.addEventListener('blur', () => { pointer.active = false; });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+    if (reduceQuery.addEventListener) {
+      reduceQuery.addEventListener('change', () => {
+        stop(); seed();
+        if (reduceQuery.matches) drawStill(); else start();
+      });
+    }
+    resize();
+    start();
+  }
+
+  /* ---------- hero typing ---------- */
+  function initTyping() {
+    const el = $('#typed');
+    if (!el) return;
+    const words = ['Cloud Security', 'Gen AI Security', 'DevSecOps', 'Open Source'];
+    if (reduceQuery.matches) {
+      el.textContent = words.join(' / ');
+      return;
+    }
+    let wi = 0, ci = 0, deleting = false, timer = 0;
+    function step() {
+      const word = words[wi];
+      if (!deleting) {
+        ci++;
+        el.textContent = word.slice(0, ci);
+        if (ci === word.length) { deleting = true; timer = setTimeout(step, 1600); return; }
+        timer = setTimeout(step, 62 + Math.random() * 48);
+      } else {
+        ci--;
+        el.textContent = word.slice(0, ci);
+        if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; timer = setTimeout(step, 340); return; }
+        timer = setTimeout(step, 30);
+      }
+    }
+    timer = setTimeout(step, 420);
+    if (reduceQuery.addEventListener) {
+      reduceQuery.addEventListener('change', () => {
+        if (reduceQuery.matches) { clearTimeout(timer); el.textContent = words.join(' / '); }
+      });
+    }
+  }
+
+  /* ---------- init ---------- */
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  observeReveals();
+  initCanvas();
+  initTyping();
+  initStats();
+  initProjects();
+  buildMarquee({ animate: true });
+})();
+</script>
+</body>
+</html>

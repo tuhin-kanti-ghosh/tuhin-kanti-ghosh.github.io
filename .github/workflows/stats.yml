@@ -1,0 +1,225 @@
+name: Update GitHub stats
+
+# Rebuilds stats.json and repos.json from GitHub's GraphQL API.
+# The portfolio page fetches these files; no token ever reaches the browser.
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # daily, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-github-stats
+  cancel-in-progress: false
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Generate stats.json and repos.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_LOGIN: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          TOKEN = os.environ.get("GH_TOKEN")
+          LOGIN = os.environ.get("GH_LOGIN")
+          if not TOKEN or not LOGIN:
+              sys.exit("GH_TOKEN and GH_LOGIN must be set")
+
+          NOW = datetime.now(timezone.utc)
+          GENERATED_AT = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+          def gql(query, variables):
+              request = urllib.request.Request(
+                  "https://api.github.com/graphql",
+                  data=json.dumps({"query": query, "variables": variables}).encode("utf-8"),
+                  method="POST",
+                  headers={
+                      "Authorization": "Bearer " + TOKEN,
+                      "Content-Type": "application/json",
+                      "User-Agent": "update-github-stats",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      payload = json.load(response)
+              except urllib.error.HTTPError as error:
+                  detail = error.read().decode("utf-8", "replace")[:500]
+                  sys.exit(f"GitHub GraphQL HTTP {error.code}: {detail}")
+              except urllib.error.URLError as error:
+                  sys.exit(f"GitHub GraphQL request failed: {error.reason}")
+              if payload.get("errors"):
+                  sys.exit("GitHub GraphQL errors: " + json.dumps(payload["errors"])[:800])
+              user = (payload.get("data") or {}).get("user")
+              if not user:
+                  sys.exit(f"GitHub user not found: {LOGIN}")
+              return user
+
+
+          # 1. Account creation year, so the per-year contribution windows start there.
+          created = gql("query($login: String!) { user(login: $login) { createdAt } }", {"login": LOGIN})
+          start_year = min(int(created["createdAt"][:4]), NOW.year)
+
+          # 2. All-time contributions. contributionsCollection spans at most one year per
+          #    field, so alias one window per calendar year and sum them. totalContributions
+          #    is GitHub's profile contribution count (commits, PRs, issues and reviews).
+          aliases = []
+          for year in range(start_year, NOW.year + 1):
+              start = f"{year}-01-01T00:00:00Z"
+              end = GENERATED_AT if year == NOW.year else f"{year}-12-31T23:59:59Z"
+              aliases.append(
+                  f'y{year}: contributionsCollection(from: "{start}", to: "{end}") '
+                  "{ contributionCalendar { totalContributions } }"
+              )
+          contributions_query = "query($login: String!) { user(login: $login) { " + " ".join(aliases) + " } }"
+          contribution_data = gql(contributions_query, {"login": LOGIN})
+          contributions = sum(
+              int(value["contributionCalendar"]["totalContributions"])
+              for value in contribution_data.values()
+              if isinstance(value, dict) and "contributionCalendar" in value
+          )
+
+          # 3. PR totals, followers and every owned public repository (paginated).
+          REPOS_QUERY = """
+          query($login: String!, $cursor: String) {
+            user(login: $login) {
+              followers { totalCount }
+              prsOpened: pullRequests(states: [OPEN, MERGED, CLOSED], first: 1) { totalCount }
+              prsMerged: pullRequests(states: [MERGED], first: 1) { totalCount }
+              repositories(
+                ownerAffiliations: OWNER
+                privacy: PUBLIC
+                first: 100
+                after: $cursor
+                orderBy: { field: PUSHED_AT, direction: DESC }
+              ) {
+                totalCount
+                pageInfo { hasNextPage endCursor }
+                nodes {
+                  name
+                  url
+                  description
+                  primaryLanguage { name }
+                  repositoryTopics(first: 20) { nodes { topic { name } } }
+                  stargazerCount
+                  forkCount
+                  pushedAt
+                  updatedAt
+                  isFork
+                  isArchived
+                }
+              }
+            }
+          }
+          """
+
+          cursor = None
+          total_stars = 0
+          public_repos = 0
+          followers = prs_opened = prs_merged = 0
+          repos = []
+          while True:
+              page = gql(REPOS_QUERY, {"login": LOGIN, "cursor": cursor})
+              if cursor is None:
+                  followers = int(page["followers"]["totalCount"])
+                  prs_opened = int(page["prsOpened"]["totalCount"])
+                  prs_merged = int(page["prsMerged"]["totalCount"])
+                  public_repos = int(page["repositories"]["totalCount"])
+              connection = page["repositories"]
+              for repo in connection["nodes"] or []:
+                  total_stars += int(repo["stargazerCount"])
+                  topic_nodes = (repo.get("repositoryTopics") or {}).get("nodes") or []
+                  topics = [node["topic"]["name"] for node in topic_nodes]
+                  # stats.json counts all owned public repos; repos.json drops forks, archives,
+                  # the profile repo and anything tagged hide-from-site.
+                  if repo["isFork"] or repo["isArchived"] or repo["name"].lower() == LOGIN.lower():
+                      continue
+                  if "hide-from-site" in topics:
+                      continue
+                  repos.append(
+                      {
+                          "name": repo["name"],
+                          "url": repo["url"],
+                          "description": repo["description"],
+                          "language": (repo.get("primaryLanguage") or {}).get("name"),
+                          "topics": topics,
+                          "stars": int(repo["stargazerCount"]),
+                          "forks": int(repo["forkCount"]),
+                          "pushedAt": repo["pushedAt"],
+                          "updatedAt": repo["updatedAt"],
+                      }
+                  )
+              page_info = connection["pageInfo"]
+              if not page_info["hasNextPage"] or not page_info["endCursor"]:
+                  break
+              cursor = page_info["endCursor"]
+
+          stats_doc = {
+              "generatedAt": GENERATED_AT,
+              "username": LOGIN,
+              "stats": {
+                  "commits": contributions,
+                  "prsOpened": prs_opened,
+                  "prsMerged": prs_merged,
+                  "publicRepos": public_repos,
+                  "stars": total_stars,
+                  "followers": followers,
+              },
+          }
+          repos_doc = {"generatedAt": GENERATED_AT, "username": LOGIN, "repos": repos}
+
+
+          def write_if_changed(path, document):
+              def content(doc):
+                  return {key: value for key, value in doc.items() if key != "generatedAt"}
+
+              try:
+                  existing = json.loads(path.read_text(encoding="utf-8"))
+              except (OSError, ValueError):
+                  existing = None
+              # Keep the old generatedAt when nothing changed, so git only sees real updates.
+              if isinstance(existing, dict) and content(existing) == content(document):
+                  print(f"{path}: unchanged")
+                  return
+              path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+              print(f"{path}: updated")
+
+
+          write_if_changed(Path("stats.json"), stats_doc)
+          write_if_changed(Path("repos.json"), repos_doc)
+          print("Stats:", json.dumps(stats_doc["stats"]))
+          print(f"Repos listed: {len(repos)} of {public_repos} public repositories")
+          PY
+
+      - name: Commit updated JSON files
+        run: |
+          git add stats.json repos.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update GitHub stats"
+          git push
