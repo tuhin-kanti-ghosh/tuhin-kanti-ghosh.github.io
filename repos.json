@@ -1,7 +1,18 @@
 {
-  "generatedAt": "2026-12-25T10:29:46Z",
+  "generatedAt": "2026-12-26T09:56:50Z",
   "username": "tuhin-kanti-ghosh",
   "repos": [
+    {
+      "name": "tuhin-kanti-ghosh.github.io",
+      "url": "https://github.com/tuhin-kanti-ghosh/tuhin-kanti-ghosh.github.io",
+      "description": "Personal portfolio — live GitHub stats, skills, projects",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-25T10:29:49Z",
+      "updatedAt": "2026-12-22T19:44:29Z"
+    },
     {
       "name": "argus",
       "url": "https://github.com/tuhin-kanti-ghosh/argus",
@@ -12,17 +23,6 @@
       "forks": 0,
       "pushedAt": "2026-12-25T00:10:13Z",
       "updatedAt": "2026-12-22T19:06:45Z"
-    },
-    {
-      "name": "tuhin-kanti-ghosh.github.io",
-      "url": "https://github.com/tuhin-kanti-ghosh/tuhin-kanti-ghosh.github.io",
-      "description": "Personal portfolio — live GitHub stats, skills, projects",
-      "language": "HTML",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-24T10:21:01Z",
-      "updatedAt": "2026-12-22T19:44:29Z"
     },
     {
       "name": "cluster-observer",
