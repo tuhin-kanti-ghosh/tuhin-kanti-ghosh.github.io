@@ -1,7 +1,40 @@
 {
-  "generatedAt": "2026-12-27T10:16:09Z",
+  "generatedAt": "2026-12-28T11:27:54Z",
   "username": "tuhin-kanti-ghosh",
   "repos": [
+    {
+      "name": "LidKeep",
+      "url": "https://github.com/tuhin-kanti-ghosh/LidKeep",
+      "description": "Keep your laptop awake while a local job runs — Linux, macOS and Windows.",
+      "language": "Python",
+      "topics": [
+        "caffeinate",
+        "laptop",
+        "linux",
+        "macos",
+        "power-management",
+        "productivity",
+        "python",
+        "sleep-prevention",
+        "systemd",
+        "windows"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-28T00:36:43Z",
+      "updatedAt": "2026-12-27T17:33:33Z"
+    },
+    {
+      "name": "custos",
+      "url": "https://github.com/tuhin-kanti-ghosh/custos",
+      "description": "Run untrusted local models in a no-network VM with GPU passthrough and signed evidence. Halted at Gate 0; design only.",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-27T18:37:07Z",
+      "updatedAt": "2026-12-27T18:31:10Z"
+    },
     {
       "name": "tuhin-kanti-ghosh.github.io",
       "url": "https://github.com/tuhin-kanti-ghosh/tuhin-kanti-ghosh.github.io",
@@ -10,7 +43,7 @@
       "topics": [],
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-26T09:56:53Z",
+      "pushedAt": "2026-12-27T10:16:11Z",
       "updatedAt": "2026-12-22T19:44:29Z"
     },
     {
@@ -63,10 +96,10 @@
       "description": "Complete GRC Curriculum - 44 modules covering Governance, Risk, Compliance, Cloud Security, and AI Governance",
       "language": null,
       "topics": [],
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "pushedAt": "2026-12-22T19:01:23Z",
-      "updatedAt": "2026-12-22T19:00:57Z"
+      "updatedAt": "2026-12-27T19:20:54Z"
     },
     {
       "name": "useful-shell-scripts",
@@ -161,10 +194,10 @@
         "wasm",
         "web-security"
       ],
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "pushedAt": "2026-12-19T01:32:14Z",
-      "updatedAt": "2026-12-22T04:30:06Z"
+      "updatedAt": "2026-12-28T01:27:17Z"
     },
     {
       "name": "linux-sys-check",
