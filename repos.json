@@ -1,7 +1,71 @@
 {
-  "generatedAt": "2026-12-28T11:27:54Z",
+  "generatedAt": "2026-12-29T10:56:49Z",
   "username": "tuhin-kanti-ghosh",
   "repos": [
+    {
+      "name": "rust-read",
+      "url": "https://github.com/tuhin-kanti-ghosh/rust-read",
+      "description": "Fast native PDF gallery and reader built in Rust, with background rendering, full-screen reading, chapter navigation, and local annotations.",
+      "language": "Rust",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-28T17:38:59Z",
+      "updatedAt": "2026-12-28T15:33:10Z"
+    },
+    {
+      "name": "recon-platform",
+      "url": "https://github.com/tuhin-kanti-ghosh/recon-platform",
+      "description": "Self-hosted red-team reconnaissance platform (Go + React + SQLite): passive CT subdomain discovery, DNS/IP/web recon, nmap services, evidence-based AI-infrastructure classification, MCP agent server. Local-first, no telemetry.",
+      "language": "Go",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-28T17:34:33Z",
+      "updatedAt": "2026-12-28T17:32:37Z"
+    },
+    {
+      "name": "cluster-observer",
+      "url": "https://github.com/tuhin-kanti-ghosh/cluster-observer",
+      "description": "Self-hosted Kubernetes observability — OpenCost cost allocation, Loki log queries, incident management, Alertmanager ingestion, and Prometheus metrics behind one authenticated Go API.",
+      "language": "Go",
+      "topics": [
+        "alertmanager",
+        "golang",
+        "incident-management",
+        "kubernetes",
+        "loki",
+        "observability",
+        "opencost",
+        "prometheus"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-28T16:02:10Z",
+      "updatedAt": "2026-12-28T16:05:47Z"
+    },
+    {
+      "name": "argus",
+      "url": "https://github.com/tuhin-kanti-ghosh/argus",
+      "description": "Open-source reconnaissance tool for discovering and fingerprinting exposed AI/ML infrastructure: inference servers, vector databases, agent runtimes, orchestrators, notebook servers, and model registries.",
+      "language": "Go",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-28T15:39:15Z",
+      "updatedAt": "2026-12-22T19:06:45Z"
+    },
+    {
+      "name": "tuhin-kanti-ghosh.github.io",
+      "url": "https://github.com/tuhin-kanti-ghosh/tuhin-kanti-ghosh.github.io",
+      "description": "Personal portfolio — live GitHub stats, skills, projects",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-28T11:27:57Z",
+      "updatedAt": "2026-12-22T19:44:29Z"
+    },
     {
       "name": "LidKeep",
       "url": "https://github.com/tuhin-kanti-ghosh/LidKeep",
@@ -34,39 +98,6 @@
       "forks": 0,
       "pushedAt": "2026-12-27T18:37:07Z",
       "updatedAt": "2026-12-27T18:31:10Z"
-    },
-    {
-      "name": "tuhin-kanti-ghosh.github.io",
-      "url": "https://github.com/tuhin-kanti-ghosh/tuhin-kanti-ghosh.github.io",
-      "description": "Personal portfolio — live GitHub stats, skills, projects",
-      "language": "HTML",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-27T10:16:11Z",
-      "updatedAt": "2026-12-22T19:44:29Z"
-    },
-    {
-      "name": "argus",
-      "url": "https://github.com/tuhin-kanti-ghosh/argus",
-      "description": "Open-source reconnaissance tool for discovering and fingerprinting exposed AI/ML infrastructure: inference servers, vector databases, agent runtimes, orchestrators, notebook servers, and model registries.",
-      "language": "Go",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-25T00:10:13Z",
-      "updatedAt": "2026-12-22T19:06:45Z"
-    },
-    {
-      "name": "cluster-observer",
-      "url": "https://github.com/tuhin-kanti-ghosh/cluster-observer",
-      "description": null,
-      "language": "Go",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "pushedAt": "2026-12-22T19:27:51Z",
-      "updatedAt": "2026-12-22T00:04:42Z"
     },
     {
       "name": "pdfsteg",
