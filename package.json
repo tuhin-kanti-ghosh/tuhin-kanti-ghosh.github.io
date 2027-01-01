@@ -1,0 +1,20 @@
+{
+  "name": "tuhin-kanti-ghosh-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Data-driven static portfolio for Tuhin Kanti Ghosh on GitHub Pages",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "admin": "node _local-admin/server.mjs",
+    "sync": "node scripts/sync.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "publish": "node scripts/publish.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

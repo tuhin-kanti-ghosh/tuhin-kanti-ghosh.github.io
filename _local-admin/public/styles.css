@@ -1,0 +1,41 @@
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Arial;color:#1b1c1e;background:#f1f2f4}
+#shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:#161718;color:#e9eaec;padding:20px 14px;display:flex;flex-direction:column}
+aside h1{font-size:18px;margin:0;letter-spacing:-.02em}.sub{margin:4px 0 18px;color:#96999e;font-size:12px}
+#adminNav{display:flex;flex-direction:column;gap:2px}
+#adminNav button{text-align:left;padding:9px 11px;border:0;border-radius:7px;background:transparent;color:#cfd1d5;cursor:pointer;font:inherit}
+#adminNav button:hover{background:#2a2c30}#adminNav button[aria-current=true]{background:#ef4f24;color:white}
+.foot{margin-top:auto;padding-top:18px;font-size:12px}.foot a{color:#b9bec5}
+main{padding:24px clamp(16px,3vw,42px);min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;border-bottom:1px solid #dcdde1;padding-bottom:12px}
+header h2{margin:0;font-size:22px;letter-spacing:-.03em}#status{color:#666;font-size:12px}
+.card{background:#fff;border:1px solid #e1e2e6;border-radius:10px;padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:12px;color:#5a5e66;margin-bottom:4px}
+input[type=text],input[type=url],input[type=email],input[type=number],textarea,select{width:100%;padding:8px 10px;border:1px solid #d3d5da;border-radius:6px;font:inherit;background:#fff;color:#161617}
+textarea{min-height:72px;resize:vertical}input[type=checkbox]{width:16px;height:16px}
+.field{margin-bottom:12px}.inline{display:flex;align-items:center;gap:8px}.inline label{margin:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+button.act,button.pri{padding:7px 13px;border-radius:6px;border:1px solid #cfd2d8;background:#fff;cursor:pointer;font:inherit}
+button.pri{background:#161718;color:#fff;border-color:#161718}
+button.danger{color:#b42318;border-color:#e5b5b1}
+button.act:hover,button.pri:hover{filter:brightness(1.08)}
+button.mini{padding:4px 8px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px;border-bottom:1px solid #eceef1;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6c7078}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font:11px/1.5 monospace;background:#e8e9ec}
+.badge.ok{background:#dcf5e4;color:#166534}.badge.err{background:#fee2e2;color:#991b1b}.badge.warn{background:#fef3c7;color:#92400e}
+pre{background:#17181a;color:#e8e9ec;padding:12px;border-radius:8px;overflow:auto;max-height:260px;font:12px/1.5 monospace}
+.list{max-height:430px;overflow:auto;border:1px solid #e5e6ea;border-radius:8px}
+.list button{display:block;width:100%;text-align:left;padding:8px 11px;border:0;border-bottom:1px solid #eceef1;background:#fff;cursor:pointer;font:inherit}
+.list button[aria-current=true]{background:#fff1ec;border-left:3px solid #ef4f24}
+.split{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:16px}
+.previewBox{background:#e4e5e7;border-radius:8px;padding:12px;overflow:hidden}
+.previewBox .tilePreview{aspect-ratio:1.4666667;display:flex;align-items:center;justify-content:center;color:#fff;background:#211f1f;border-radius:6%;padding:14px;text-align:center;font-weight:600;font-size:18px}
+#panel .card:has(iframe#previewFrame){overflow-x:auto}
+iframe#previewFrame{width:100%;height:72vh;border:1px solid #d4d6db;border-radius:8px;background:#e4e5e7;display:block;transition:width .2s,height .2s;margin:0 auto}
+#toast{position:fixed;right:18px;bottom:18px;background:#161718;color:#fff;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:420px}
+#toast.show{opacity:1}#toast.err{background:#a52218}
+.muted{color:#72767e;font-size:12px}.errList{color:#991b1b;font-size:12px}
+@media(max-width:820px){#shell{grid-template-columns:1fr}aside{padding:12px}#adminNav{flex-direction:row;overflow:auto}#adminNav button{white-space:nowrap}.foot{display:none}.split{grid-template-columns:1fr}}

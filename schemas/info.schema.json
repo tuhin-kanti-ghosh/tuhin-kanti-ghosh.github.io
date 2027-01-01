@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "number"
+          },
+          "art": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "lead": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "repo": {
+            "type": "string"
+          },
+          "canonicalUrl": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "items"
+  ]
+}

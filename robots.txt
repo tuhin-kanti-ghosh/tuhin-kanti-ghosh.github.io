@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://tuhin-kanti-ghosh.github.io/sitemap.xml
+Disallow: /_local-admin/

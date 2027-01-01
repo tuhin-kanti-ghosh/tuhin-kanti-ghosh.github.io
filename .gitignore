@@ -1,0 +1,5 @@
+node_modules/
+_local-admin/state/
+_local-admin/uploads/
+*.tmp
+.DS_Store

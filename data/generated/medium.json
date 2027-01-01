@@ -1,0 +1,241 @@
+{
+  "generatedAt": "2027-01-01T11:10:53Z",
+  "username": "tkantighosh4",
+  "feedUrl": "https://medium.com/feed/@tkantighosh4",
+  "articles": [
+    {
+      "feedId": "https://medium.com/p/027176426662",
+      "title": "AI Won’t Replace Every Developer. But Developers Who Refuse to Adapt Are in Trouble.",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/ai-wont-replace-every-developer-but-developers-who-refuse-to-adapt-are-in-trouble-027176426662",
+      "excerpt": "",
+      "date": "2026-10-29T15:15:30.000Z",
+      "categories": [
+        "ai",
+        "layoffs",
+        "ai-job-market",
+        "technology"
+      ],
+      "tags": [
+        "ai",
+        "layoffs",
+        "ai-job-market",
+        "technology"
+      ],
+      "author": "Tuhin",
+      "readingTime": 5,
+      "cover": "",
+      "id": "https://medium.com/p/027176426662"
+    },
+    {
+      "feedId": "https://medium.com/p/c0264ae296f2",
+      "title": "20 AWS Services Every Aspiring Cloud Engineer and DevOps Engineer Should Know",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/20-aws-services-every-aspiring-cloud-engineer-and-devops-engineer-should-know-c0264ae296f2",
+      "excerpt": "",
+      "date": "2026-10-29T15:08:19.000Z",
+      "categories": [
+        "ai",
+        "cloud-computing",
+        "technology",
+        "aws",
+        "linux"
+      ],
+      "tags": [
+        "ai",
+        "cloud-computing",
+        "technology",
+        "aws",
+        "linux"
+      ],
+      "author": "Tuhin",
+      "readingTime": 3,
+      "cover": "",
+      "id": "https://medium.com/p/c0264ae296f2"
+    },
+    {
+      "feedId": "https://medium.com/p/c97ba150248a",
+      "title": "How Do AI Models Learn to Think Before They Answer?",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/how-do-ai-models-learn-to-think-before-they-answer-c97ba150248a",
+      "excerpt": "",
+      "date": "2026-10-29T15:01:44.000Z",
+      "categories": [
+        "ai",
+        "machine-learning",
+        "technology",
+        "reasoning"
+      ],
+      "tags": [
+        "ai",
+        "machine-learning",
+        "technology",
+        "reasoning"
+      ],
+      "author": "Tuhin",
+      "readingTime": 2,
+      "cover": "",
+      "id": "https://medium.com/p/c97ba150248a"
+    },
+    {
+      "feedId": "https://medium.com/p/2b7f7761cb5b",
+      "title": "Microsoft Offers Voluntary Exit Packages to 60,000 Employees.",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/microsoft-offers-voluntary-exit-packages-to-60-000-employees-2b7f7761cb5b",
+      "excerpt": "",
+      "date": "2026-10-28T14:34:15.000Z",
+      "categories": [
+        "technology",
+        "ai",
+        "layoffs",
+        "tech-jobs"
+      ],
+      "tags": [
+        "technology",
+        "ai",
+        "layoffs",
+        "tech-jobs"
+      ],
+      "author": "Tuhin",
+      "readingTime": 2,
+      "cover": "",
+      "id": "https://medium.com/p/2b7f7761cb5b"
+    },
+    {
+      "feedId": "https://medium.com/p/4ab8d6c6148f",
+      "title": "12 AI Terms Every Developer Should Know in 2026",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/12-ai-terms-every-developer-should-know-in-2026-4ab8d6c6148f",
+      "excerpt": "",
+      "date": "2026-10-28T14:30:28.000Z",
+      "categories": [
+        "ai-agent",
+        "machine-learning",
+        "ai",
+        "technology"
+      ],
+      "tags": [
+        "ai-agent",
+        "machine-learning",
+        "ai",
+        "technology"
+      ],
+      "author": "Tuhin",
+      "readingTime": 1,
+      "cover": "",
+      "id": "https://medium.com/p/4ab8d6c6148f"
+    },
+    {
+      "feedId": "https://medium.com/p/bb8b7018943f",
+      "title": "Google Genie 4: AI Is Moving Beyond Images and Videos",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/google-genie-4-ai-is-moving-beyond-images-and-videos-bb8b7018943f",
+      "excerpt": "",
+      "date": "2026-10-28T14:27:25.000Z",
+      "categories": [
+        "ai",
+        "google",
+        "ai-world-model",
+        "generative-ai-tools",
+        "ai-agent"
+      ],
+      "tags": [
+        "ai",
+        "google",
+        "ai-world-model",
+        "generative-ai-tools",
+        "ai-agent"
+      ],
+      "author": "Tuhin",
+      "readingTime": 3,
+      "cover": "",
+      "id": "https://medium.com/p/bb8b7018943f"
+    },
+    {
+      "feedId": "https://medium.com/p/ac39a6870e0c",
+      "title": "Google Genie 4: AI Is Moving Beyond Images and Videos",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/google-genie-4-ai-is-moving-beyond-images-and-videos-ac39a6870e0c",
+      "excerpt": "",
+      "date": "2026-10-27T19:36:33.000Z",
+      "categories": [
+        "google",
+        "ai",
+        "ai-agent",
+        "gaming"
+      ],
+      "tags": [
+        "google",
+        "ai",
+        "ai-agent",
+        "gaming"
+      ],
+      "author": "Tuhin",
+      "readingTime": 3,
+      "cover": "",
+      "id": "https://medium.com/p/ac39a6870e0c"
+    },
+    {
+      "feedId": "https://medium.com/p/e5f1f2582ed9",
+      "title": "69 Essential Linux Commands Every Developer Should Know",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/69-essential-linux-commands-every-developer-should-know-e5f1f2582ed9",
+      "excerpt": "",
+      "date": "2026-10-27T14:07:13.000Z",
+      "categories": [
+        "open-source",
+        "linux-commands",
+        "linux"
+      ],
+      "tags": [
+        "open-source",
+        "linux-commands",
+        "linux"
+      ],
+      "author": "Tuhin",
+      "readingTime": 4,
+      "cover": "",
+      "id": "https://medium.com/p/e5f1f2582ed9"
+    },
+    {
+      "feedId": "https://medium.com/p/28fbdad90a5b",
+      "title": "Top 7 CLI Tools Every Hacker Should Know in 2027",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/top-7-cli-tools-every-hacker-should-know-in-2027-28fbdad90a5b",
+      "excerpt": "",
+      "date": "2026-10-27T14:00:13.000Z",
+      "categories": [
+        "cybersecurity",
+        "technology",
+        "tools",
+        "hacker"
+      ],
+      "tags": [
+        "cybersecurity",
+        "technology",
+        "tools",
+        "hacker"
+      ],
+      "author": "Tuhin",
+      "readingTime": 3,
+      "cover": "",
+      "id": "https://medium.com/p/28fbdad90a5b"
+    },
+    {
+      "feedId": "https://medium.com/p/aba93594234b",
+      "title": "Top 7 CLI Tools Every Developer Should Know in 2027",
+      "canonicalUrl": "https://medium.com/@tkantighosh4/top-7-cli-tools-every-developer-should-know-in-2027-aba93594234b",
+      "excerpt": "",
+      "date": "2026-10-27T13:54:56.000Z",
+      "categories": [
+        "developer",
+        "devops",
+        "ai",
+        "developer-tools",
+        "technology"
+      ],
+      "tags": [
+        "developer",
+        "devops",
+        "ai",
+        "developer-tools",
+        "technology"
+      ],
+      "author": "Tuhin",
+      "readingTime": 5,
+      "cover": "",
+      "id": "https://medium.com/p/aba93594234b"
+    }
+  ]
+}

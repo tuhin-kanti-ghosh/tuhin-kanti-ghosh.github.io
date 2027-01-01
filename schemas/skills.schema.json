@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "categories": {
+      "type": "array",
+      "items": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "background": {
+            "type": "string"
+          },
+          "foreground": {
+            "type": "string"
+          },
+          "order": {
+            "type": "number"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "categoryId": {
+            "type": "string"
+          },
+          "iconId": {
+            "type": "string"
+          },
+          "customSvg": {
+            "type": "string"
+          },
+          "iconColor": {
+            "type": "string"
+          },
+          "shortDescription": {
+            "type": "string"
+          },
+          "detailedDescription": {
+            "type": "string"
+          },
+          "howIUseIt": {
+            "type": "string"
+          },
+          "learningStatus": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "active",
+              "learning",
+              "exploring",
+              "complete",
+              null
+            ]
+          },
+          "proficiency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "years": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relatedProjects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "docsUrl": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "order": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "name",
+          "categoryId"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "categories",
+    "skills"
+  ]
+}

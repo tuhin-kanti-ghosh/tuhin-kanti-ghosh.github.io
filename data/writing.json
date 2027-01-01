@@ -1,0 +1,46 @@
+{
+  "articles": [
+    {
+      "id": "evidence",
+      "title": "What counts as evidence?",
+      "type": "writing",
+      "art": "paper",
+      "lead": "When a browser extension names the framework behind a website, I want to know which detail gave it away.",
+      "body": "A filename might be left over from an old build. A familiar HTML attribute might come from a single embedded widget. Either can be a useful clue. The interesting design problem is how to let someone inspect that clue and decide whether it explains the whole page. That’s the question behind Keryx.",
+      "canonicalUrl": "https://github.com/tuhin-kanti-ghosh/keryx",
+      "source": "manual",
+      "pinned": false,
+      "hidden": false,
+      "date": "",
+      "categories": [],
+      "tags": [
+        "Keryx",
+        "evidence"
+      ],
+      "author": "Tuhin Kanti Ghosh",
+      "readingTime": null,
+      "cover": ""
+    },
+    {
+      "id": "sleep",
+      "title": "The laptop can wait",
+      "type": "writing",
+      "art": "coral",
+      "lead": "A build and the laptop running it have different ideas about what idle means.",
+      "body": "The laptop sees no keyboard input. The compiler has plenty left to do. Turning off sleep globally solves the problem for that afternoon and creates another one tomorrow. LidKeep narrows the decision to one job. When that job ends, the usual power settings take over.",
+      "canonicalUrl": "https://github.com/tuhin-kanti-ghosh/LidKeep",
+      "source": "manual",
+      "pinned": false,
+      "hidden": false,
+      "date": "",
+      "categories": [],
+      "tags": [
+        "LidKeep",
+        "power"
+      ],
+      "author": "Tuhin Kanti Ghosh",
+      "readingTime": null,
+      "cover": ""
+    }
+  ]
+}

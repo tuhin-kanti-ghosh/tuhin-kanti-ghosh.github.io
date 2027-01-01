@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "siteTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "object"
+    },
+    "cardOrder": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "workOrder": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skillCategoryOrder": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "certificationSort": {
+      "type": "string"
+    },
+    "projectSort": {
+      "type": "string"
+    },
+    "featuredProjectCount": {
+      "type": "number"
+    },
+    "visibleSections": {
+      "type": "object"
+    },
+    "animation": {
+      "type": "object"
+    },
+    "stats": {
+      "type": "object"
+    },
+    "contact": {
+      "type": "object"
+    },
+    "projects": {
+      "type": "object"
+    },
+    "medium": {
+      "type": "object"
+    },
+    "social": {
+      "type": "object"
+    },
+    "dateFormat": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

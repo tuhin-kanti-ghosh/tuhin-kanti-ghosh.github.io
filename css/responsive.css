@@ -1,0 +1,9 @@
+@media(max-width:600px){
+ .copy .langRow{grid-template-columns:84px 1fr 36px;gap:7px}
+ .copy .chart{height:110px;gap:3px}
+ .copy .chartBar em{font-size:8px}
+ .copy .certPdf{height:340px}
+}
+@media(prefers-reduced-motion:reduce){
+ .certificate[data-depth="0"] .seal svg{animation:none}
+}

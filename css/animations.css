@@ -1,0 +1,30 @@
+/* Reading-view additions and subtle motion. Original design rules stay in main.css. */
+@keyframes hourglassTurn{0%,100%{transform:rotate(0)}50%{transform:rotate(180deg)}}
+.certificate[data-depth="0"] .seal svg{animation:hourglassTurn 6s ease-in-out infinite}
+.big .skillCover{flex-direction:column;gap:2cqw}.big .skillCover svg{width:26cqw;height:26cqw}.big .skillCover strong{font:500 9cqw/1 Arial;letter-spacing:-.06em;position:static}
+.copy h3{font-size:16px;letter-spacing:-.02em;font-weight:600;color:#191919;margin:22px 0 10px}
+.copy .tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
+.copy .tags span,.copy .tags a{font:12px/1.3 'Courier New',monospace;border:1px solid #ddd;border-radius:20px;padding:5px 10px;margin:0;text-decoration:none;background:#fafafa}
+.copy .plainList{margin:0 0 16px;padding-left:20px}
+.copy .plainList li{margin:0 0 6px}
+.copy .shots{display:grid;gap:10px;margin:16px 0}
+.copy .shots img,.copy .articleCover{width:100%;height:auto;border-radius:12px;display:block}
+.copy .statHeading{margin-top:26px}
+.copy .chart{display:flex;align-items:flex-end;gap:5px;height:130px;padding:12px 0 4px;border-bottom:1px solid #ddd}
+.copy .chartBar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;cursor:default}
+.copy .chartBar span{width:100%;height:var(--h);background:#ef4f24;border-radius:4px 4px 0 0;transform-origin:50% 100%;transform:scaleY(var(--bar-scale,0));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.copy .chartBar em{font:10px/1 monospace;color:#777;font-style:normal}
+.copy .heatmap{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}
+.copy .heatmap i{width:11px;height:11px;border-radius:2px;background:#ececec;display:block}
+.copy .heatmap i.l1{background:#fbd6c9}.copy .heatmap i.l2{background:#f6a687}.copy .heatmap i.l3{background:#f17247}.copy .heatmap i.l4{background:#d63b12}
+.copy .langRow{display:grid;grid-template-columns:110px 1fr 42px;align-items:center;gap:10px;font:13px/1.3 monospace;margin:8px 0}
+.copy .langRow .bar{height:8px;background:#eee;border-radius:8px;overflow:hidden}
+.copy .langRow .bar i{display:block;height:100%;background:#ef4f24;border-radius:8px}
+.copy .langRow b{text-align:right;font-weight:500}
+.copy .certViewer{margin:16px 0}
+.copy .certStage{overflow:hidden;border:1px solid #e5e5e5;border-radius:12px;background:#fafafa;display:grid;place-items:center;min-height:180px}
+.copy .certStage img{max-width:100%;display:block;transition:transform .35s ease}
+.copy .certControls{display:flex;gap:8px;margin-top:10px}
+.copy .certControls button{padding:7px 13px;border:1px solid #ddd;border-radius:20px;font-size:14px}
+.copy .certControls button:hover{background:#f3f3f3}
+.copy .certPdf{width:100%;height:460px;border:1px solid #e5e5e5;border-radius:12px;margin:14px 0}

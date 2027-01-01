@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "generatedAt": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    },
+    "feedUrl": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "articles": {
+      "type": "array",
+      "items": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "feedId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "art": {
+            "type": "string"
+          },
+          "lead": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "canonicalUrl": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "link": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "source": {
+            "enum": [
+              "manual",
+              "medium"
+            ]
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "date": {
+            "type": "string"
+          },
+          "pubDate": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "author": {
+            "type": "string"
+          },
+          "readingTime": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cover": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "excerpt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "username",
+    "feedUrl",
+    "articles"
+  ]
+}

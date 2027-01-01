@@ -1,0 +1,51 @@
+{
+  "platforms": [
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "icon": "gmail",
+      "url": "mailto:tkantighosh4@gmail.com",
+      "email": "tkantighosh4@gmail.com",
+      "enabled": true,
+      "order": 0,
+      "external": false,
+      "copyable": true
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/tuhin-kanti-ghosh",
+      "enabled": true,
+      "order": 1,
+      "external": true
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/tuhin-kanti-ghosh-1062b8394/",
+      "enabled": true,
+      "order": 2,
+      "external": true
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "icon": "youtube",
+      "url": "",
+      "enabled": true,
+      "order": 3,
+      "external": true
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "icon": "medium",
+      "url": "https://medium.com/@tkantighosh4",
+      "enabled": true,
+      "order": 4,
+      "external": true
+    }
+  ]
+}

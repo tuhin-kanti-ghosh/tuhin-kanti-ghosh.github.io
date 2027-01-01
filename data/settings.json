@@ -1,0 +1,94 @@
+{
+  "siteTitle": "Tuhin Kanti Ghosh — Selected work",
+  "seoDescription": "Explore Tuhin Kanti Ghosh’s open-source tools, cloud and security projects, writing and experiments.",
+  "theme": {
+    "background": "#e4e5e7",
+    "foreground": "#161617",
+    "accent": "#ef4f24"
+  },
+  "cardOrder": [
+    "projects",
+    "writing",
+    "info"
+  ],
+  "skillCategoryOrder": [
+    "cloud-security",
+    "kubernetes-containers",
+    "devsecops",
+    "gen-ai-security",
+    "languages",
+    "networking-linux"
+  ],
+  "certificationSort": "completed-in-progress-upcoming",
+  "projectSort": "pinned-featured-portfolio-recent",
+  "featuredProjectCount": 5,
+  "visibleSections": {
+    "projects": true,
+    "contact": true,
+    "writing": true,
+    "info": true,
+    "skills": true,
+    "certifications": true
+  },
+  "animation": {
+    "speed": "normal",
+    "intensity": "normal",
+    "reducedMotion": "system"
+  },
+  "stats": {
+    "timezone": "Asia/Kolkata",
+    "refreshHours": 6,
+    "showContributionGraph": true,
+    "showStreaks": true,
+    "maxMonthlyMonths": 12
+  },
+  "contact": {
+    "order": [
+      "gmail",
+      "github",
+      "linkedin",
+      "youtube",
+      "medium"
+    ],
+    "showEmpty": false
+  },
+  "projects": {
+    "maxVisibleRepos": 100,
+    "includeForks": false,
+    "includeArchived": false,
+    "hiddenTopics": [
+      "hidden",
+      "hide-from-site"
+    ],
+    "orderTopics": [
+      "featured",
+      "portfolio"
+    ],
+    "autoGenerateCovers": true
+  },
+  "medium": {
+    "feedUrl": "https://medium.com/feed/@tkantighosh4",
+    "username": "tkantighosh4",
+    "preserveHistorical": true
+  },
+  "social": {
+    "ogImage": "art/social-preview.png",
+    "twitterCard": "summary_large_image",
+    "canonicalUrl": "https://tuhin-kanti-ghosh.github.io/"
+  },
+  "dateFormat": "en-GB",
+  "workOrder": [
+    "info:about",
+    "project:cluster-observer",
+    "writing:evidence",
+    "project:keryx",
+    "project:rustsec-suite",
+    "info:activity",
+    "project:LidKeep",
+    "writing:sleep",
+    "project:rust-read",
+    "info:toolkit",
+    "info:grc",
+    "info:archive"
+  ]
+}

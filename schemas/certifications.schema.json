@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "certifications": {
+      "type": "array",
+      "items": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "issuer": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "upcoming",
+              "in-progress",
+              "completed"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relatedSkills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "issueDate": {
+            "type": "string"
+          },
+          "expiryDate": {
+            "type": "string"
+          },
+          "examDate": {
+            "type": "string"
+          },
+          "credentialId": {
+            "type": "string"
+          },
+          "credentialUrl": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "image": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "pdf": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "certificatePdf": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "progress": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "number"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "allowDownload": {
+            "type": "boolean"
+          },
+          "privateDocument": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title",
+          "status"
+        ]
+      }
+    },
+    "settings": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "upcomingLabel": {
+          "type": "string"
+        },
+        "upcomingMessage": {
+          "type": "string"
+        },
+        "defaultSort": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "certifications"
+  ]
+}

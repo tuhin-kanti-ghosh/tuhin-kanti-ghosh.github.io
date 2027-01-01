@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "generatedAt": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "repoId": {
+            "type": "string"
+          },
+          "repoName": {
+            "type": "string"
+          },
+          "include": {
+            "type": "boolean"
+          },
+          "displayTitle": {
+            "type": "string"
+          },
+          "lead": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "art": {
+            "type": "string"
+          },
+          "coverTemplate": {
+            "type": "string"
+          },
+          "artwork": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "typography": {
+            "type": "string"
+          },
+          "screenshots": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri-reference"
+            }
+          },
+          "intro": {
+            "type": "string"
+          },
+          "caseStudy": {
+            "type": "string"
+          },
+          "architecture": {
+            "type": "string"
+          },
+          "stack": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "demoUrl": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "docsUrl": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "videoUrl": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "benchmarks": {
+            "type": "array"
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "featuredPosition": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "customOrder": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "overrides"
+  ]
+}

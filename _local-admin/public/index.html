@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio Admin — localhost only</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="shell">
+ <aside>
+  <h1>Portfolio Admin</h1>
+  <p class="sub">localhost only · git auth</p>
+  <nav id="adminNav" aria-label="Admin sections"></nav>
+  <div class="foot"><a href="/preview/" target="_blank" rel="noopener">Open preview ↗</a><br><a href="https://tuhin-kanti-ghosh.github.io/" target="_blank" rel="noopener">Live site ↗</a></div>
+ </aside>
+ <main>
+  <header><h2 id="sectionTitle">Overview</h2><span id="status" aria-live="polite"></span></header>
+  <div id="panel"></div>
+ </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

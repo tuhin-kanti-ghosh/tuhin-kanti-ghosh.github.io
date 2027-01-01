@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "generatedAt": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object"
+    },
+    "trend": {
+      "type": "object"
+    },
+    "monthly": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "weekly": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "calendar": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "languages": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "topRepos": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "recentActivity": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "range": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "streakNote": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "required": [
+    "stats"
+  ]
+}

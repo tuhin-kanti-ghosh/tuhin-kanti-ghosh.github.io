@@ -1,0 +1,8 @@
+{
+  "certifications": [],
+  "settings": {
+    "upcomingLabel": "Upcoming",
+    "upcomingMessage": "Certifications will appear here once confirmed.",
+    "defaultSort": "manual"
+  }
+}

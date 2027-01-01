@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "id": "activity",
+      "type": 4,
+      "art": "lime",
+      "title": "GitHub activity",
+      "lead": "A snapshot of my public work on GitHub.",
+      "body": ""
+    },
+    {
+      "id": "toolkit",
+      "type": 4,
+      "art": "tan",
+      "title": "Toolkit",
+      "lead": "I use Rust, Go, Python, TypeScript and Bash across different projects.",
+      "body": "For cloud infrastructure, I work with AWS, Azure, GCP and Terraform. I’m exploring Docker, Kubernetes, Helm, GitHub Actions and Linux, alongside web security and the security of language-model applications."
+    },
+    {
+      "id": "grc",
+      "type": 3,
+      "art": "ink",
+      "title": "GRC study notes",
+      "lead": "My study guide to governance, risk and compliance.",
+      "body": "The 44 modules cover security governance, cloud security and AI governance. When I study a control, I try to connect three things. Which problem does it address? Who owns it? What evidence would show that it actually works?",
+      "repo": "grc-study-module",
+      "canonicalUrl": "https://github.com/tuhin-kanti-ghosh/grc-study-module"
+    },
+    {
+      "id": "archive",
+      "type": 1,
+      "art": "tan",
+      "title": "All repositories",
+      "lead": "Browse my public repositories, including tools, study guides and experiments.",
+      "body": ""
+    }
+  ]
+}

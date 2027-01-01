@@ -1,0 +1,44 @@
+{
+  "fullName": "Tuhin Kanti Ghosh",
+  "displayName": "Tuhin Kanti Ghosh",
+  "signature": "Tuhin Kanti Ghosh",
+  "headline": "Cybersecurity student building open-source cloud, DevSecOps and AI security tooling.",
+  "shortBio": "I’m a cybersecurity student in India. I build open-source software and study how cloud systems and AI applications behave when things go wrong.",
+  "detailedBio": "I’m studying Advanced Networking and Cyber Security. My projects range from a Linux utility that keeps a laptop awake to a dashboard for Kubernetes. I’m open to cloud and DevOps internships and open-source collaborations.",
+  "education": {
+    "degree": "BSc Advanced Networking and Cyber Security",
+    "university": "",
+    "status": "student"
+  },
+  "interests": [
+    "Cloud security",
+    "Kubernetes and containers",
+    "DevSecOps",
+    "Gen AI security",
+    "Networking and Linux",
+    "Open-source software"
+  ],
+  "specialization": "Cloud Security, DevSecOps and Gen AI Security",
+  "currentlyLearning": [
+    "Gen AI security",
+    "Rust systems programming",
+    "Kubernetes security"
+  ],
+  "currentProjects": [
+    "Cluster Observer",
+    "Keryx",
+    "RustSec Suite",
+    "LidKeep",
+    "Rust Read"
+  ],
+  "location": "India",
+  "availability": "Open to cloud and DevOps internships and open-source collaborations",
+  "openSourceStatus": "Open to open-source collaborations",
+  "internshipStatus": "Open to cloud and DevOps internships",
+  "photo": "art/tuhin.webp",
+  "portraitArt": "art/tuhin.webp",
+  "resumeUrl": "",
+  "githubUsername": "tuhin-kanti-ghosh",
+  "website": "https://tuhin-kanti-ghosh.github.io/",
+  "email": "tkantighosh4@gmail.com"
+}
