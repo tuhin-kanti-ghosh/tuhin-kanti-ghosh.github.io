@@ -7,6 +7,8 @@ import { state } from './state.js';
 import { renderContactCard } from './contact.js';
 import { renderDetails } from './details.js';
 import { createNavigation } from './navigation.js';
+import { initAnimations } from './animations/controller.js';
+import { motion } from './animations.js';
 
 function applyHead(settings, profile) {
   const title = settings.siteTitle || `${profile.displayName || 'Tuhin Kanti Ghosh'} — Selected work`;
@@ -52,7 +54,9 @@ export async function boot() {
   });
   applyHead(state.settings, state.profile);
 
+  let animations = null;
   const nav = createNavigation({
+    onLayoutChange: () => animations?.refresh(),
     getWork: () => state.work,
     getSkillSheets: () => state.skillSheets,
     getCertSheets: () => state.certificationSheets,
@@ -70,6 +74,7 @@ export async function boot() {
   });
   nav.rebuild();
   nav.openLink();
+  animations = initAnimations({ motion, onRelayout: () => nav.relayout() });
   return state;
 }
 

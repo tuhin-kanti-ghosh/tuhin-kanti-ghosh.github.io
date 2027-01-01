@@ -11,7 +11,7 @@ export function createNavigation(ctx) {
   const deck = $('#deck'), nav = $('#filters'), modal = $('dialog');
   const shelf = $('#shelf'), rack = $('#rack'), dots = $('#dots');
   const status = $('#status');
-  const { getWork, getSkillSheets, getCertSheets, getStats, getContact, getProfile, renderDetails, onShelfRender } = ctx;
+  const { getWork, getSkillSheets, getCertSheets, getStats, getContact, getProfile, renderDetails, onShelfRender, onLayoutChange } = ctx;
 
   let filters = new Set(), work = [], feed = [], pos = 0, goal = 0, raf = 0;
   let drag = null, skip = false, opening = null, active = null;
@@ -56,6 +56,7 @@ export function createNavigation(ctx) {
       el.tabIndex = i === Math.round(pos) ? 0 : -1;
     }
     for (const [i, el] of nodes) if (!keep.has(i)) { el.remove(); nodes.delete(i); }
+    onLayoutChange?.();
   }
 
   let last = 0;
@@ -180,6 +181,7 @@ export function createNavigation(ctx) {
     renderShelfData();
     slide(0);
     if (!motion.matches) rack.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 360, easing: 'ease-out' });
+    onLayoutChange?.();
   }
 
   function paintNav() {
@@ -350,5 +352,5 @@ export function createNavigation(ctx) {
   }
   window.addEventListener('hashchange', openLink);
 
-  return { rebuild, collection, show, openLink, getSection: () => section, getWork: () => work };
+  return { rebuild, collection, show, openLink, relayout: layout, getSection: () => section, getWork: () => work };
 }
