@@ -333,7 +333,7 @@ export function createNavigation(ctx) {
   motion.addEventListener('change', () => syncVideos(document));
 
   function openLink() {
-    const target = location.hash.slice(1);
+    let target = location.hash.slice(1);
     if (modal.open) return;
     if (target === 'contact' || target === 'skills' || target === 'certifications') {
       filters.clear(); collection(target); rebuild(); return;
